@@ -1331,7 +1331,7 @@
 
         <ul class="task-list" id="taskList"></ul>
 
-        <input type="text" class="task-input" id="taskInput" placeholder="添加其他杂项任务，回车保存...">
+        <input type="text" class="task-input" id="taskInput" enterkeyhint="done" placeholder="添加其他杂项任务，点完成或 ✓ 保存...">
     </div>
 
     <!-- 3. 极简周视图 / 下拉纵向滚动月历 -->
@@ -1368,14 +1368,12 @@
             c.height = 180;
             const ctx = c.getContext('2d');
 
-            // 深邃星空底色
             const bg = ctx.createLinearGradient(0, 0, 180, 180);
             bg.addColorStop(0, '#0c1526');
             bg.addColorStop(1, '#060910');
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, 180, 180);
 
-            // 霓虹外环
             const ring = ctx.createLinearGradient(25, 25, 155, 155);
             ring.addColorStop(0, '#38bdf8');
             ring.addColorStop(1, '#10b981');
@@ -1385,7 +1383,6 @@
             ctx.arc(90, 90, 56, 0, Math.PI * 2);
             ctx.stroke();
 
-            // 中心星芒 ✦
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.moveTo(90, 52);
@@ -1641,7 +1638,6 @@
     async function ensureGistId(token) {
         if (ghGistId) return ghGistId;
 
-        // 自动查找是否已存在同名私密存档（实现跨设备免填 Gist ID）
         const listRes = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, {
             headers: ghHeaders(token),
             cache: 'no-store'
@@ -1657,7 +1653,6 @@
             return ghGistId;
         }
 
-        // 未找到则创建新的私密 Gist
         const createRes = await fetch('https://api.github.com/gists', {
             method: 'POST',
             headers: ghHeaders(token),
@@ -1732,7 +1727,6 @@
                 cache: 'no-store'
             });
             if (res.status === 404) {
-                // 如果云端 Gist 被删了，清除本地 ID 重新建
                 ghGistId = '';
                 localStorage.removeItem('pulse_gh_gist_id_v4');
                 isSyncBusy = false;
@@ -1752,7 +1746,6 @@
             const remoteTs = (remote && Number(remote.updatedAt)) || 0;
 
             if (remote && remoteTs > localUpdatedAt) {
-                // 云端更新 -> 静默更新本地并刷新 UI
                 coreDoneByDate = remote.coreDoneByDate || {};
                 subtasksByDate = remote.subtasksByDate || {};
                 tasksByDate = remote.tasksByDate || {};
@@ -1760,7 +1753,6 @@
                 persistLocalOnly(remoteTs);
                 renderTasks(false);
             } else if (localUpdatedAt > remoteTs) {
-                // 本地更新 -> 推送到云端
                 await fetch(`https://api.github.com/gists/${id}`, {
                     method: 'PATCH',
                     headers: ghHeaders(ghToken),
@@ -1791,7 +1783,6 @@
         }
     }
 
-    // 同步弹窗交互
     function openSyncModal() {
         const backdrop = document.getElementById('syncModalBackdrop');
         const tokenInput = document.getElementById('syncTokenInput');
@@ -1849,7 +1840,6 @@
         closeSyncModal();
     });
 
-    // 切回 App / 窗口激活时自动拉取云端最新进度
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && ghToken) {
             syncWithCloud(false);
@@ -1860,7 +1850,7 @@
     });
 
     // =========================================================
-    // 原有核心任务与日历逻辑（100% 保留）
+    // 核心任务与日历逻辑
     // =========================================================
     function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, m => ({
@@ -1909,11 +1899,11 @@
         if (isToday) {
             titleEl.textContent = '今日任务';
             backPill.style.display = 'none';
-            inputEl.placeholder = '添加其他杂项任务，回车保存...';
+            inputEl.placeholder = '添加其他杂项任务，点完成或 ✓ 保存...';
         } else {
             titleEl.textContent = `${d.getMonth() + 1}月${d.getDate()}日 周${DAYS[dayIdx]}`;
             backPill.style.display = 'inline-block';
-            inputEl.placeholder = `给 ${d.getMonth() + 1}.${d.getDate()} 添加杂项任务（如：准备行李），回车保存...`;
+            inputEl.placeholder = `给 ${d.getMonth() + 1}.${d.getDate()} 添加杂项任务，点完成或 ✓ 保存...`;
         }
 
         const coreDefs = getCoreDefsForDate(selectedDateKey);
@@ -2013,18 +2003,38 @@
                 const inp = document.createElement('input');
                 inp.type = 'text';
                 inp.className = 'subtask-input';
-                inp.placeholder = `给「${c.text}」添加具体任务，回车保存（Esc 关闭）...`;
+                inp.setAttribute('enterkeyhint', 'done');
+                inp.placeholder = `给「${c.text}」添加具体任务，点完成或 ✓ 保存...`;
 
-                inp.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        const val = inp.value.trim();
-                        if (val) {
-                            addSubtask(selectedDateKey, c.id, val);
-                        }
-                    } else if (e.key === 'Escape') {
-                        activeSubInputCoreId = null;
+                let subHandled = false;
+                const commitSubtask = () => {
+                    if (subHandled) return;
+                    subHandled = true;
+                    const val = inp.value.trim();
+                    inp.value = '';
+                    activeSubInputCoreId = null;
+                    inp.blur();
+                    if (val) {
+                        addSubtask(selectedDateKey, c.id, val);
+                    } else {
                         renderTasks(false);
                     }
+                };
+
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.isComposing) {
+                        e.preventDefault();
+                        commitSubtask();
+                    } else if (e.key === 'Escape') {
+                        subHandled = true;
+                        activeSubInputCoreId = null;
+                        inp.blur();
+                        renderTasks(false);
+                    }
+                });
+
+                inp.addEventListener('blur', () => {
+                    commitSubtask();
                 });
 
                 wrap.appendChild(inp);
@@ -2971,11 +2981,25 @@
         }
     });
 
-    document.getElementById('taskInput').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            addCustomTask(selectedDateKey, e.target.value);
-            e.target.value = '';
+    // 杂项任务输入框：点键盘「完成」自动保存并收起键盘；点键盘右上角「✓」自动保存并收起键盘
+    const taskInputEl = document.getElementById('taskInput');
+    function submitMainTask() {
+        const val = taskInputEl.value.trim();
+        if (!val) return;
+        taskInputEl.value = '';
+        addCustomTask(selectedDateKey, val);
+    }
+
+    taskInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            submitMainTask();
+            taskInputEl.blur();
         }
+    });
+
+    taskInputEl.addEventListener('blur', () => {
+        submitMainTask();
     });
 
     document.getElementById('backTodayPill').addEventListener('click', () => {
@@ -3045,7 +3069,6 @@
     setInterval(updateClock, 1000);
     renderTasks(false);
 
-    // 启动时如果已配置 Token，自动静默同步一次
     if (ghToken) {
         syncWithCloud(false);
     }
