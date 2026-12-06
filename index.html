@@ -1937,12 +1937,12 @@ button { cursor: pointer; }
     <div class="sync-field">
       <label for="sync-token-inp">GitHub Personal Access Token</label>
       <input id="sync-token-inp" type="password" placeholder="ghp_xxxxxxxxxxxx（需勾选 gist 权限）" autocomplete="off" />
-      <div class="sync-hint">前往 GitHub → Settings → Developer settings → Personal access tokens (classic) 生成，仅勾选 <b>gist</b> 权限即可。</div>
+      <div class="sync-hint">手机和电脑填<b>同一个 Token</b> 即可，系统会自动查找并绑定同一个云端存档，不再重复创建。</div>
     </div>
     <div class="sync-field">
-      <label for="sync-gist-inp">Gist ID（首次使用可留空，将自动创建私密 Gist）</label>
-      <input id="sync-gist-inp" type="text" placeholder="留空自动创建；另一台设备填入相同 ID" autocomplete="off" />
-      <div class="sync-hint">电脑端配置好后，点下方「复制配置码」发给手机端粘贴即可一键互通。</div>
+      <label for="sync-gist-inp">Gist ID（留空自动查找/绑定云端存档）</label>
+      <input id="sync-gist-inp" type="text" placeholder="留空自动匹配；也可手动粘贴 Gist ID 或链接" autocomplete="off" />
+      <div class="sync-hint">如已存在 <code>pulse-sync-data.json</code>，留空保存会自动连接最新那份。</div>
     </div>
     <div class="sync-actions">
       <button class="btn-primary" onclick="saveSyncConfigAndConnect()">保存并立即同步</button>
@@ -1964,7 +1964,7 @@ button { cursor: pointer; }
 <input type="file" id="import-file" accept=".json" style="display:none" />
 
 <script>
-/* ================= 清脆机械「咔哒」勾选音效引擎 ================= */
+/* ================= 精密机械微动开关「咔-哒」清脆音效引擎 ================= */
 var _sfxCtx = null;
 function getSfxCtx(){
   var AC = window.AudioContext || window.webkitAudioContext;
@@ -1978,55 +1978,76 @@ function playCheckSound(isChecked){
     var ctx = getSfxCtx();
     if(!ctx) return;
     var t = ctx.currentTime;
-    if(isChecked){
-      var len = Math.floor(ctx.sampleRate * 0.02);
+
+    function playTransient(startTime, durSec, filterType, freq, qVal, gainVal){
+      var len = Math.max(16, Math.floor(ctx.sampleRate * durSec));
       var buf = ctx.createBuffer(1, len, ctx.sampleRate);
       var data = buf.getChannelData(0);
       for(var i = 0; i < len; i++){
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4);
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4.2);
       }
-      var noise = ctx.createBufferSource();
-      noise.buffer = buf;
-      var bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(3400, t);
-      bp.Q.setValueAtTime(1.8, t);
-      var ng = ctx.createGain();
-      ng.gain.setValueAtTime(0.58, t);
-      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
-      noise.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-      noise.start(t);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      var flt = ctx.createBiquadFilter();
+      flt.type = filterType;
+      flt.frequency.setValueAtTime(freq, startTime);
+      if(qVal) flt.Q.setValueAtTime(qVal, startTime);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(gainVal, startTime);
+      g.gain.exponentialRampToValueAtTime(0.0008, startTime + durSec);
+      src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+      src.start(startTime);
+    }
 
-      var osc1 = ctx.createOscillator();
-      var g1 = ctx.createGain();
-      osc1.type = 'triangle';
-      osc1.frequency.setValueAtTime(1950, t);
-      osc1.frequency.exponentialRampToValueAtTime(460, t + 0.026);
-      g1.gain.setValueAtTime(0.32, t);
-      g1.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
-      osc1.connect(g1); g1.connect(ctx.destination);
-      osc1.start(t); osc1.stop(t + 0.03);
+    if(isChecked){
+      /* 第一段「咔」：极短高频机械触点瞬态 + 扎实腔体敲击 */
+      playTransient(t, 0.007, 'highpass', 3800, 0.8, 0.52);
 
-      var osc2 = ctx.createOscillator();
-      var g2 = ctx.createGain();
-      osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(2520, t + 0.024);
-      osc2.frequency.exponentialRampToValueAtTime(1620, t + 0.072);
-      g2.gain.setValueAtTime(0.001, t + 0.022);
-      g2.gain.linearRampToValueAtTime(0.22, t + 0.027);
-      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.082);
-      osc2.connect(g2); g2.connect(ctx.destination);
-      osc2.start(t + 0.022); osc2.stop(t + 0.086);
+      var body = ctx.createOscillator();
+      var bg = ctx.createGain();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(680, t);
+      body.frequency.exponentialRampToValueAtTime(160, t + 0.015);
+      bg.gain.setValueAtTime(0.28, t);
+      bg.gain.exponentialRampToValueAtTime(0.001, t + 0.017);
+      body.connect(bg); bg.connect(ctx.destination);
+      body.start(t); body.stop(t + 0.019);
+
+      /* 第二段「哒」：15ms 后精密金属卡扣锁止感（极清脆、无拖尾） */
+      var t2 = t + 0.015;
+      playTransient(t2, 0.009, 'bandpass', 5400, 2.2, 0.65);
+
+      var ping1 = ctx.createOscillator();
+      var pg1 = ctx.createGain();
+      ping1.type = 'sine';
+      ping1.frequency.setValueAtTime(3650, t2);
+      pg1.gain.setValueAtTime(0.001, t2);
+      pg1.gain.linearRampToValueAtTime(0.14, t2 + 0.0015);
+      pg1.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.022);
+      ping1.connect(pg1); pg1.connect(ctx.destination);
+      ping1.start(t2); ping1.stop(t2 + 0.025);
+
+      var ping2 = ctx.createOscillator();
+      var pg2 = ctx.createGain();
+      ping2.type = 'triangle';
+      ping2.frequency.setValueAtTime(5480, t2);
+      pg2.gain.setValueAtTime(0.001, t2);
+      pg2.gain.linearRampToValueAtTime(0.09, t2 + 0.0015);
+      pg2.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.016);
+      ping2.connect(pg2); pg2.connect(ctx.destination);
+      ping2.start(t2); ping2.stop(t2 + 0.018);
     } else {
-      var uOsc = ctx.createOscillator();
-      var uG = ctx.createGain();
-      uOsc.type = 'triangle';
-      uOsc.frequency.setValueAtTime(560, t);
-      uOsc.frequency.exponentialRampToValueAtTime(260, t + 0.024);
-      uG.gain.setValueAtTime(0.14, t);
-      uG.gain.exponentialRampToValueAtTime(0.001, t + 0.026);
-      uOsc.connect(uG); uG.connect(ctx.destination);
-      uOsc.start(t); uOsc.stop(t + 0.028);
+      /* 取消勾选：单段轻巧机械回弹「嗒」 */
+      playTransient(t, 0.006, 'bandpass', 2400, 1.5, 0.28);
+      var rel = ctx.createOscillator();
+      var rg = ctx.createGain();
+      rel.type = 'sine';
+      rel.frequency.setValueAtTime(380, t);
+      rel.frequency.exponentialRampToValueAtTime(140, t + 0.014);
+      rg.gain.setValueAtTime(0.16, t);
+      rg.gain.exponentialRampToValueAtTime(0.001, t + 0.016);
+      rel.connect(rg); rg.connect(ctx.destination);
+      rel.start(t); rel.stop(t + 0.018);
     }
   } catch(e){}
 }
@@ -2688,7 +2709,7 @@ var S = {
   viewM: now.getMonth()
 };
 
-/* ================= GitHub Gist 真正跨端云同步引擎 ================= */
+/* ================= GitHub Gist 智能自动匹配云同步引擎 ================= */
 var SYNC_FILE_NAME = 'pulse-sync-data.json';
 var SYNC_CFG = load('sync_cfg', { token: '', gistId: '' });
 var SYNC = {
@@ -2700,6 +2721,16 @@ var SYNC = {
   inFlight: false,
   pendingPush: false
 };
+
+function normalizeGistId(raw){
+  if(!raw) return '';
+  var s = String(raw).trim();
+  if(s.indexOf('gist.github.com') !== -1){
+    var parts = s.replace(/\/+$/, '').split('/');
+    s = parts[parts.length - 1] || '';
+  }
+  return s.split('?')[0].split('#')[0].trim();
+}
 
 function isSyncConfigured(){
   return !!(SYNC_CFG && SYNC_CFG.token && SYNC_CFG.gistId);
@@ -2727,7 +2758,7 @@ function updateSyncPillUI(){
   if(pill){
     pill.className = 'sync-pill ' + info.cls;
     pill.innerHTML = '<span class="sync-dot"></span>' + info.label;
-    pill.title = SYNC.errorMsg ? ('失败原因：' + SYNC.errorMsg) : (SYNC.lastSyncedAt ? ('上次同步 ' + formatClock(SYNC.lastSyncedAt) + ' · 点击同步/设置') : '点击配置 GitHub 跨端同步');
+    pill.title = SYNC.errorMsg ? ('失败原因：' + SYNC.errorMsg) : (SYNC.lastSyncedAt ? ('上次同步 ' + formatClock(SYNC.lastSyncedAt) + ' · 点击管理同步') : '点击配置 GitHub 跨端同步');
   }
   var drawerTag = document.getElementById('drawer-sync-tag');
   if(drawerTag){
@@ -2761,7 +2792,6 @@ function mergeRemotePayload(remote){
   var remoteTs = Number(remote.updatedAt) || 0;
   var localTs = Number(S.updatedAt) || 0;
 
-  /* 1. 合并 days：按每一天的 _ts 判断谁更新；如果某天只有一端有，则保留 */
   var rDays = remote.days || {};
   var mergedDays = {};
   var allDayKeys = {};
@@ -2783,7 +2813,6 @@ function mergeRemotePayload(remote){
   });
   S.days = mergedDays;
 
-  /* 2. 其他全局结构以较新的 updatedAt 为准，同时保留另一端不为空的备忘/目标 */
   if(remoteTs >= localTs){
     if(remote.completed) S.completed = remote.completed;
     if(remote.notes) S.notes = remote.notes;
@@ -2818,6 +2847,28 @@ function githubHeaders(token){
   };
 }
 
+/* 自动按文件名查找已有的 pulse-sync-data.json 存档（彻底杜绝重复创建） */
+async function findExistingGistByToken(token){
+  var res = await fetch('https://api.github.com/gists?per_page=100&t=' + Date.now(), {
+    method: 'GET',
+    headers: githubHeaders(token),
+    cache: 'no-store'
+  });
+  if(!res.ok){
+    throw new Error('验证 Token 失败 (' + res.status + ')，请检查 Token 是否正确且勾选 gist 权限');
+  }
+  var list = await res.json();
+  if(!Array.isArray(list)) return '';
+  var matched = list.filter(function(g){
+    return g && g.files && g.files[SYNC_FILE_NAME];
+  });
+  if(matched.length === 0) return '';
+  matched.sort(function(a, b){
+    return new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime();
+  });
+  return matched[0].id;
+}
+
 async function fetchRemoteGist(){
   var url = 'https://api.github.com/gists/' + encodeURIComponent(SYNC_CFG.gistId) + '?t=' + Date.now();
   var res = await fetch(url, {
@@ -2825,6 +2876,9 @@ async function fetchRemoteGist(){
     headers: githubHeaders(SYNC_CFG.token),
     cache: 'no-store'
   });
+  if(res.status === 404){
+    throw new Error('云端存档不存在(404)，请点「保存并立即同步」重新匹配');
+  }
   if(!res.ok){
     throw new Error('GitHub 返回 ' + res.status);
   }
@@ -2902,6 +2956,7 @@ async function syncPull(silent){
       } else {
         SYNC.lastCloudUpdatedAt = remoteTs;
         saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+        if(!silent) toast('两端数据已是最新');
       }
     } else {
       await patchRemoteGist(buildPayload());
@@ -2939,7 +2994,6 @@ async function syncPush(){
   SYNC.inFlight = true;
   setSyncState('syncing');
   try {
-    /* 推送前先检查云端是否有另一端刚写入的更新，防止覆盖 */
     var remote = await fetchRemoteGist();
     if(remote && Number(remote.updatedAt) > Number(SYNC.lastCloudUpdatedAt || 0)){
       mergeRemotePayload(remote);
@@ -2977,13 +3031,9 @@ function scheduleSyncPush(delayMs){
   }, typeof delayMs === 'number' ? delayMs : 1200);
 }
 
-/* 同步弹窗控制 */
+/* 同步弹窗控制：点同步胶囊始终弹出设置面板 */
 function onSyncPillClick(){
-  if(!isSyncConfigured() || SYNC.state === 'error'){
-    openSyncModal();
-  } else {
-    syncPull(false);
-  }
+  openSyncModal();
 }
 
 function updateSyncModalStatus(){
@@ -3018,7 +3068,7 @@ function closeSyncModal(){
 
 async function saveSyncConfigAndConnect(){
   var token = document.getElementById('sync-token-inp').value.trim();
-  var gistId = document.getElementById('sync-gist-inp').value.trim();
+  var gistId = normalizeGistId(document.getElementById('sync-gist-inp').value);
   if(!token){
     toast('请先填写 GitHub Token');
     return;
@@ -3026,11 +3076,19 @@ async function saveSyncConfigAndConnect(){
   setSyncState('syncing');
   try {
     if(!gistId){
-      S.updatedAt = S.updatedAt || Date.now();
-      saveLocalOnly();
-      gistId = await createRemoteGist(token, buildPayload());
-      document.getElementById('sync-gist-inp').value = gistId;
-      toast('已自动创建私密 Gist 并完成首次同步');
+      /* 优先自动查找云端已存在的 pulse-sync-data.json */
+      var existingId = await findExistingGistByToken(token);
+      if(existingId){
+        gistId = existingId;
+        document.getElementById('sync-gist-inp').value = gistId;
+        toast('已自动匹配云端存档');
+      } else {
+        S.updatedAt = S.updatedAt || Date.now();
+        saveLocalOnly();
+        gistId = await createRemoteGist(token, buildPayload());
+        document.getElementById('sync-gist-inp').value = gistId;
+        toast('已首次创建私密云端存档');
+      }
     }
     SYNC_CFG = { token: token, gistId: gistId };
     saveLS('sync_cfg', SYNC_CFG);
@@ -3052,7 +3110,7 @@ function manualSyncNow(){
 
 function copySyncBundle(){
   var token = document.getElementById('sync-token-inp').value.trim() || SYNC_CFG.token;
-  var gistId = document.getElementById('sync-gist-inp').value.trim() || SYNC_CFG.gistId;
+  var gistId = normalizeGistId(document.getElementById('sync-gist-inp').value) || SYNC_CFG.gistId;
   if(!token || !gistId){
     toast('请先完成当前设备的同步连接');
     return;
@@ -3133,7 +3191,6 @@ function getDay(iso){
   return S.days[iso];
 }
 
-/* 关键改动 2：判断某天是否有「自己手动添加且尚未完成的任务」（杂项 + 子任务） */
 function hasPendingCustomTasks(iso){
   var d = S.days[iso];
   if(!d) return false;
@@ -3771,7 +3828,6 @@ function renderDay(){
       var isOther = curD.getMonth() !== selDt.getMonth();
       var isSel = iso === S.selDate;
       var isToday = iso === TODAY_ISO;
-      /* 仅当自己添加的任务存在未完成项时显示小圆点 */
       var hasPendingCustom = hasPendingCustomTasks(iso);
       h += '<button class="wk-day'+(isOther?' other':'')+(isSel?' sel':'')+(isToday?' today':'')+(hasPendingCustom?' has-act':'')+'" onclick="selectDate(\''+iso+'\')">'
         + '<span class="wk-day-num num">'+curD.getDate()+'</span>'
@@ -3788,7 +3844,6 @@ function renderDay(){
       var iso2 = S.calY + '-' + String(S.calM+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
       var isSel2 = iso2 === S.selDate;
       var isToday2 = iso2 === TODAY_ISO;
-      /* 仅当自己添加的任务存在未完成项时显示小圆点 */
       var hasPendingCustom2 = hasPendingCustomTasks(iso2);
       h += '<button class="wk-day'+(isSel2?' sel':'')+(isToday2?' today':'')+(hasPendingCustom2?' has-act':'')+'" onclick="selectDate(\''+iso2+'\')">'
         + '<span class="wk-day-num num">'+day+'</span>'
