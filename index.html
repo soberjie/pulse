@@ -446,6 +446,7 @@
   --slate-tint: #F8FAFC;
   --slate-border: #CBD5E1;
   --green: #10B981;
+  --amber: #F59E0B;
   --danger: #EF4444;
   --radius: 16px;
 }
@@ -582,15 +583,25 @@ button { cursor: pointer; }
   gap: 6px;
 }
 .drawer-foot button {
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 9px;
   font-size: 12.5px;
   color: var(--ink-2);
   text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .drawer-foot button:hover {
   background: var(--bg);
   color: var(--ink);
+}
+.drawer-sync-tag {
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* 电脑端隐藏式左侧拉手（手机端不显示） */
@@ -906,7 +917,7 @@ button { cursor: pointer; }
   flex-shrink: 0;
 }
 
-/* 底部日期栏 */
+/* 底部日期栏 + 动态同步状态胶囊 */
 .date-strip-head {
   display: flex;
   align-items: center;
@@ -927,6 +938,7 @@ button { cursor: pointer; }
   transition: transform 0.2s;
 }
 .month-toggle.open .tri { transform: rotate(180deg); }
+
 .sync-pill {
   display: inline-flex;
   align-items: center;
@@ -936,15 +948,35 @@ button { cursor: pointer; }
   color: var(--ink-2);
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 99px;
+  transition: all 0.18s ease;
+}
+.sync-pill:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
 }
 .sync-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 99px;
-  background: var(--green);
+  background: var(--ink-3);
+  flex-shrink: 0;
 }
+.sync-pill.synced .sync-dot { background: var(--green); }
+.sync-pill.syncing .sync-dot {
+  background: var(--amber);
+  animation: syncPulse 1s ease-in-out infinite;
+}
+.sync-pill.error .sync-dot { background: var(--danger); }
+.sync-pill.error { color: var(--danger); border-color: rgba(239, 68, 68, 0.28); }
+.sync-pill.unconfigured .sync-dot { background: #A1A1AA; }
+
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
 .wk-labels {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -1006,6 +1038,156 @@ button { cursor: pointer; }
   font-weight: 600;
 }
 .mini-cal-nav button:hover { background: var(--surface-subtle); }
+
+/* ================= GitHub 云端同步配置弹窗 ================= */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 22, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-mask.open { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  padding: 20px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.modal-head h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.modal-close:hover { background: var(--surface-subtle); color: var(--ink); }
+
+.sync-status-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sync-field {
+  margin-bottom: 12px;
+}
+.sync-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.sync-field input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 16px;
+  outline: none;
+}
+.sync-field input:focus {
+  border-color: var(--obsidian);
+  background: var(--surface);
+}
+.sync-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.sync-actions .btn-primary {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--obsidian);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.sync-actions .btn-secondary {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sync-quick-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sync-quick-bar button {
+  flex: 1;
+  min-width: 130px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.sync-quick-bar button:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+.sync-danger-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.06);
+}
+.sync-danger-btn:hover { background: rgba(239, 68, 68, 0.12); }
 
 /* ================= 2. 周视图 ================= */
 .wk-total-head {
@@ -1531,7 +1713,7 @@ button { cursor: pointer; }
   opacity: 0;
   pointer-events: none;
   transition: all 0.25s ease;
-  z-index: 120;
+  z-index: 260;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -1741,6 +1923,39 @@ button { cursor: pointer; }
 <div id="drawer-mask" class="drawer-mask" onclick="closeDrawer()"></div>
 <aside id="drawer" class="drawer"></aside>
 
+<!-- GitHub 云端同步配置弹窗 -->
+<div id="sync-modal-mask" class="modal-mask" onclick="if(event.target===this) closeSyncModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>GitHub 跨端云同步</h3>
+      <button class="modal-close" onclick="closeSyncModal()">×</button>
+    </div>
+    <div class="sync-status-card">
+      <span id="sync-modal-status">未配置同步</span>
+      <span id="sync-modal-time" class="num" style="color:var(--ink-3)"></span>
+    </div>
+    <div class="sync-field">
+      <label for="sync-token-inp">GitHub Personal Access Token</label>
+      <input id="sync-token-inp" type="password" placeholder="ghp_xxxxxxxxxxxx（需勾选 gist 权限）" autocomplete="off" />
+      <div class="sync-hint">前往 GitHub → Settings → Developer settings → Personal access tokens (classic) 生成，仅勾选 <b>gist</b> 权限即可。</div>
+    </div>
+    <div class="sync-field">
+      <label for="sync-gist-inp">Gist ID（首次使用可留空，将自动创建私密 Gist）</label>
+      <input id="sync-gist-inp" type="text" placeholder="留空自动创建；另一台设备填入相同 ID" autocomplete="off" />
+      <div class="sync-hint">电脑端配置好后，点下方「复制配置码」发给手机端粘贴即可一键互通。</div>
+    </div>
+    <div class="sync-actions">
+      <button class="btn-primary" onclick="saveSyncConfigAndConnect()">保存并立即同步</button>
+      <button class="btn-secondary" onclick="manualSyncNow()">立即拉取/推送</button>
+    </div>
+    <div class="sync-quick-bar">
+      <button onclick="copySyncBundle()">复制跨端配置码</button>
+      <button onclick="importSyncBundle()">粘贴配置码导入</button>
+    </div>
+    <button id="sync-disconnect-btn" class="sync-danger-btn" onclick="disconnectSync()" style="display:none">断开云端同步（保留本地数据）</button>
+  </div>
+</div>
+
 <div class="wrap">
   <div id="app"></div>
 </div>
@@ -1764,7 +1979,6 @@ function playCheckSound(isChecked){
     if(!ctx) return;
     var t = ctx.currentTime;
     if(isChecked){
-      /* 1. 高频清脆机械瞬态（咔） */
       var len = Math.floor(ctx.sampleRate * 0.02);
       var buf = ctx.createBuffer(1, len, ctx.sampleRate);
       var data = buf.getChannelData(0);
@@ -1783,7 +1997,6 @@ function playCheckSound(isChecked){
       noise.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
       noise.start(t);
 
-      /* 2. 机械开关主体敲击（脆感） */
       var osc1 = ctx.createOscillator();
       var g1 = ctx.createGain();
       osc1.type = 'triangle';
@@ -1794,7 +2007,6 @@ function playCheckSound(isChecked){
       osc1.connect(g1); g1.connect(ctx.destination);
       osc1.start(t); osc1.stop(t + 0.03);
 
-      /* 3. 落锁清亮回弹（哒） */
       var osc2 = ctx.createOscillator();
       var g2 = ctx.createGain();
       osc2.type = 'sine';
@@ -1806,7 +2018,6 @@ function playCheckSound(isChecked){
       osc2.connect(g2); g2.connect(ctx.destination);
       osc2.start(t + 0.022); osc2.stop(t + 0.086);
     } else {
-      /* 取消勾选：轻柔低沉释放音 */
       var uOsc = ctx.createOscillator();
       var uG = ctx.createGain();
       uOsc.type = 'triangle';
@@ -2425,7 +2636,16 @@ function toast(msg){
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window._tt);
-  window._tt = setTimeout(function(){ el.classList.remove('show'); }, 1500);
+  window._tt = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+}
+function formatClock(ts){
+  if(!ts) return '';
+  var d = new Date(ts);
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
+}
+function isTypingNow(){
+  var el = document.activeElement;
+  return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
 }
 
 /* 存储 */
@@ -2452,6 +2672,7 @@ var S = {
   notes: load('notes', loadRaw('lc_notes_v1_final', {})),
   monthGoals: load('monthGoals', {}),
   monthNotes: load('monthNotes', {}),
+  updatedAt: load('updatedAt', 0),
 
   tab: 'day',
   drawerOpen: false,
@@ -2467,19 +2688,464 @@ var S = {
   viewM: now.getMonth()
 };
 
-function persist(){
+/* ================= GitHub Gist 真正跨端云同步引擎 ================= */
+var SYNC_FILE_NAME = 'pulse-sync-data.json';
+var SYNC_CFG = load('sync_cfg', { token: '', gistId: '' });
+var SYNC = {
+  state: (SYNC_CFG && SYNC_CFG.token && SYNC_CFG.gistId) ? 'syncing' : 'unconfigured',
+  errorMsg: '',
+  lastSyncedAt: load('last_synced_at', 0),
+  lastCloudUpdatedAt: load('last_cloud_updated_at', 0),
+  pushTimer: null,
+  inFlight: false,
+  pendingPush: false
+};
+
+function isSyncConfigured(){
+  return !!(SYNC_CFG && SYNC_CFG.token && SYNC_CFG.gistId);
+}
+
+function getSyncBadgeInfo(){
+  if(!isSyncConfigured()){
+    return { cls: 'unconfigured', label: '未同步' };
+  }
+  if(SYNC.state === 'syncing'){
+    return { cls: 'syncing', label: '同步中...' };
+  }
+  if(SYNC.state === 'error'){
+    return { cls: 'error', label: '同步失败' };
+  }
+  if(SYNC.state === 'synced'){
+    return { cls: 'synced', label: '已同步' };
+  }
+  return { cls: 'unconfigured', label: '待同步' };
+}
+
+function updateSyncPillUI(){
+  var info = getSyncBadgeInfo();
+  var pill = document.getElementById('sync-pill-btn');
+  if(pill){
+    pill.className = 'sync-pill ' + info.cls;
+    pill.innerHTML = '<span class="sync-dot"></span>' + info.label;
+    pill.title = SYNC.errorMsg ? ('失败原因：' + SYNC.errorMsg) : (SYNC.lastSyncedAt ? ('上次同步 ' + formatClock(SYNC.lastSyncedAt) + ' · 点击同步/设置') : '点击配置 GitHub 跨端同步');
+  }
+  var drawerTag = document.getElementById('drawer-sync-tag');
+  if(drawerTag){
+    var dotColor = info.cls === 'synced' ? 'var(--green)' : (info.cls === 'syncing' ? 'var(--amber)' : (info.cls === 'error' ? 'var(--danger)' : '#A1A1AA'));
+    drawerTag.innerHTML = '<span style="width:6px;height:6px;border-radius:99px;background:'+dotColor+';display:inline-block"></span>' + info.label;
+  }
+  updateSyncModalStatus();
+}
+
+function setSyncState(st, errMsg){
+  SYNC.state = st;
+  SYNC.errorMsg = errMsg || '';
+  updateSyncPillUI();
+}
+
+function buildPayload(){
+  return {
+    version: 2,
+    updatedAt: S.updatedAt || Date.now(),
+    days: S.days,
+    completed: S.completed,
+    notes: S.notes,
+    monthGoals: S.monthGoals,
+    monthNotes: S.monthNotes
+  };
+}
+
+/* 智能合并：避免电脑和手机同时修改不同日期时互相覆盖 */
+function mergeRemotePayload(remote){
+  if(!remote || typeof remote !== 'object') return false;
+  var remoteTs = Number(remote.updatedAt) || 0;
+  var localTs = Number(S.updatedAt) || 0;
+
+  /* 1. 合并 days：按每一天的 _ts 判断谁更新；如果某天只有一端有，则保留 */
+  var rDays = remote.days || {};
+  var mergedDays = {};
+  var allDayKeys = {};
+  Object.keys(S.days || {}).forEach(function(k){ allDayKeys[k] = 1; });
+  Object.keys(rDays).forEach(function(k){ allDayKeys[k] = 1; });
+
+  Object.keys(allDayKeys).forEach(function(iso){
+    var ld = S.days[iso];
+    var rd = rDays[iso];
+    if(ld && !rd){
+      mergedDays[iso] = ld;
+    } else if(!ld && rd){
+      mergedDays[iso] = rd;
+    } else {
+      var ldt = Number(ld._ts) || localTs;
+      var rdt = Number(rd._ts) || remoteTs;
+      mergedDays[iso] = (rdt >= ldt) ? rd : ld;
+    }
+  });
+  S.days = mergedDays;
+
+  /* 2. 其他全局结构以较新的 updatedAt 为准，同时保留另一端不为空的备忘/目标 */
+  if(remoteTs >= localTs){
+    if(remote.completed) S.completed = remote.completed;
+    if(remote.notes) S.notes = remote.notes;
+    if(remote.monthGoals) S.monthGoals = remote.monthGoals;
+    if(remote.monthNotes) S.monthNotes = remote.monthNotes;
+    S.updatedAt = remoteTs;
+  } else {
+    if(remote.completed && Object.keys(S.completed).length === 0) S.completed = remote.completed;
+    if(remote.notes && Object.keys(S.notes).length === 0) S.notes = remote.notes;
+    if(remote.monthGoals && Object.keys(S.monthGoals).length === 0) S.monthGoals = remote.monthGoals;
+    if(remote.monthNotes && Object.keys(S.monthNotes).length === 0) S.monthNotes = remote.monthNotes;
+  }
+
+  saveLocalOnly();
+  return true;
+}
+
+function saveLocalOnly(){
   saveLS('days', S.days);
   saveLS('completed', S.completed);
   saveLS('notes', S.notes);
   saveLS('monthGoals', S.monthGoals);
   saveLS('monthNotes', S.monthNotes);
+  saveLS('updatedAt', S.updatedAt);
+}
+
+function githubHeaders(token){
+  return {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+}
+
+async function fetchRemoteGist(){
+  var url = 'https://api.github.com/gists/' + encodeURIComponent(SYNC_CFG.gistId) + '?t=' + Date.now();
+  var res = await fetch(url, {
+    method: 'GET',
+    headers: githubHeaders(SYNC_CFG.token),
+    cache: 'no-store'
+  });
+  if(!res.ok){
+    throw new Error('GitHub 返回 ' + res.status);
+  }
+  var gist = await res.json();
+  var file = gist.files && gist.files[SYNC_FILE_NAME];
+  if(!file || !file.content) return null;
+  return JSON.parse(file.content);
+}
+
+async function patchRemoteGist(payload){
+  var url = 'https://api.github.com/gists/' + encodeURIComponent(SYNC_CFG.gistId);
+  var body = {
+    description: 'PULSE Cross-Device Sync Data',
+    files: {}
+  };
+  body.files[SYNC_FILE_NAME] = { content: JSON.stringify(payload, null, 2) };
+  var res = await fetch(url, {
+    method: 'PATCH',
+    headers: githubHeaders(SYNC_CFG.token),
+    body: JSON.stringify(body)
+  });
+  if(!res.ok){
+    throw new Error('推送失败 (' + res.status + ')');
+  }
+  return await res.json();
+}
+
+async function createRemoteGist(token, payload){
+  var body = {
+    description: 'PULSE Cross-Device Sync Data',
+    public: false,
+    files: {}
+  };
+  body.files[SYNC_FILE_NAME] = { content: JSON.stringify(payload, null, 2) };
+  var res = await fetch('https://api.github.com/gists', {
+    method: 'POST',
+    headers: githubHeaders(token),
+    body: JSON.stringify(body)
+  });
+  if(!res.ok){
+    throw new Error('创建 Gist 失败 (' + res.status + ')，请检查 Token 是否勾选 gist 权限');
+  }
+  var gist = await res.json();
+  return gist.id;
+}
+
+async function syncPull(silent){
+  if(!isSyncConfigured()){
+    setSyncState('unconfigured');
+    return;
+  }
+  if(SYNC.inFlight) return;
+  if(!navigator.onLine){
+    setSyncState('error', '当前离线');
+    return;
+  }
+  SYNC.inFlight = true;
+  setSyncState('syncing');
+  try {
+    var remote = await fetchRemoteGist();
+    if(remote){
+      var remoteTs = Number(remote.updatedAt) || 0;
+      var localTs = Number(S.updatedAt) || 0;
+      if(remoteTs > localTs){
+        mergeRemotePayload(remote);
+        SYNC.lastCloudUpdatedAt = remoteTs;
+        saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+        if(!isTypingNow()) render();
+        if(!silent) toast('已从云端拉取最新数据');
+      } else if(localTs > remoteTs){
+        await patchRemoteGist(buildPayload());
+        SYNC.lastCloudUpdatedAt = S.updatedAt;
+        saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+        if(!silent) toast('本地更新已同步至云端');
+      } else {
+        SYNC.lastCloudUpdatedAt = remoteTs;
+        saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+      }
+    } else {
+      await patchRemoteGist(buildPayload());
+      SYNC.lastCloudUpdatedAt = S.updatedAt;
+      saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+    }
+    SYNC.lastSyncedAt = Date.now();
+    saveLS('last_synced_at', SYNC.lastSyncedAt);
+    setSyncState('synced');
+  } catch(err){
+    setSyncState('error', err && err.message ? err.message : '网络异常');
+    if(!silent) toast('同步失败：' + (err.message || '请检查网络与 Token'));
+  } finally {
+    SYNC.inFlight = false;
+    if(SYNC.pendingPush){
+      SYNC.pendingPush = false;
+      scheduleSyncPush(300);
+    }
+  }
+}
+
+async function syncPush(){
+  if(!isSyncConfigured()){
+    setSyncState('unconfigured');
+    return;
+  }
+  if(SYNC.inFlight){
+    SYNC.pendingPush = true;
+    return;
+  }
+  if(!navigator.onLine){
+    setSyncState('error', '当前离线');
+    return;
+  }
+  SYNC.inFlight = true;
+  setSyncState('syncing');
+  try {
+    /* 推送前先检查云端是否有另一端刚写入的更新，防止覆盖 */
+    var remote = await fetchRemoteGist();
+    if(remote && Number(remote.updatedAt) > Number(SYNC.lastCloudUpdatedAt || 0)){
+      mergeRemotePayload(remote);
+      S.updatedAt = Math.max(Date.now(), Number(remote.updatedAt) + 1);
+      saveLocalOnly();
+      if(!isTypingNow()) render();
+    }
+    var payload = buildPayload();
+    await patchRemoteGist(payload);
+    SYNC.lastCloudUpdatedAt = payload.updatedAt;
+    SYNC.lastSyncedAt = Date.now();
+    saveLS('last_cloud_updated_at', SYNC.lastCloudUpdatedAt);
+    saveLS('last_synced_at', SYNC.lastSyncedAt);
+    setSyncState('synced');
+  } catch(err){
+    setSyncState('error', err && err.message ? err.message : '推送失败');
+  } finally {
+    SYNC.inFlight = false;
+    if(SYNC.pendingPush){
+      SYNC.pendingPush = false;
+      scheduleSyncPush(400);
+    }
+  }
+}
+
+function scheduleSyncPush(delayMs){
+  if(!isSyncConfigured()){
+    setSyncState('unconfigured');
+    return;
+  }
+  setSyncState('syncing');
+  clearTimeout(SYNC.pushTimer);
+  SYNC.pushTimer = setTimeout(function(){
+    syncPush();
+  }, typeof delayMs === 'number' ? delayMs : 1200);
+}
+
+/* 同步弹窗控制 */
+function onSyncPillClick(){
+  if(!isSyncConfigured() || SYNC.state === 'error'){
+    openSyncModal();
+  } else {
+    syncPull(false);
+  }
+}
+
+function updateSyncModalStatus(){
+  var stEl = document.getElementById('sync-modal-status');
+  var tmEl = document.getElementById('sync-modal-time');
+  var disBtn = document.getElementById('sync-disconnect-btn');
+  if(!stEl) return;
+  if(!isSyncConfigured()){
+    stEl.textContent = '⚪ 未配置云端同步（当前仅本地存储）';
+    tmEl.textContent = '';
+    if(disBtn) disBtn.style.display = 'none';
+  } else {
+    if(disBtn) disBtn.style.display = 'block';
+    if(SYNC.state === 'syncing') stEl.textContent = '🟡 正在与 GitHub 同步中...';
+    else if(SYNC.state === 'error') stEl.textContent = '🔴 同步失败：' + (SYNC.errorMsg || '请检查配置');
+    else stEl.textContent = '🟢 已连接 GitHub 云端同步';
+    tmEl.textContent = SYNC.lastSyncedAt ? ('上次 ' + formatClock(SYNC.lastSyncedAt)) : '';
+  }
+}
+
+function openSyncModal(){
+  closeDrawer();
+  document.getElementById('sync-token-inp').value = SYNC_CFG.token || '';
+  document.getElementById('sync-gist-inp').value = SYNC_CFG.gistId || '';
+  updateSyncModalStatus();
+  document.getElementById('sync-modal-mask').classList.add('open');
+}
+
+function closeSyncModal(){
+  document.getElementById('sync-modal-mask').classList.remove('open');
+}
+
+async function saveSyncConfigAndConnect(){
+  var token = document.getElementById('sync-token-inp').value.trim();
+  var gistId = document.getElementById('sync-gist-inp').value.trim();
+  if(!token){
+    toast('请先填写 GitHub Token');
+    return;
+  }
+  setSyncState('syncing');
+  try {
+    if(!gistId){
+      S.updatedAt = S.updatedAt || Date.now();
+      saveLocalOnly();
+      gistId = await createRemoteGist(token, buildPayload());
+      document.getElementById('sync-gist-inp').value = gistId;
+      toast('已自动创建私密 Gist 并完成首次同步');
+    }
+    SYNC_CFG = { token: token, gistId: gistId };
+    saveLS('sync_cfg', SYNC_CFG);
+    await syncPull(false);
+    closeSyncModal();
+  } catch(err){
+    setSyncState('error', err.message || '连接失败');
+    toast(err.message || '连接失败');
+  }
+}
+
+function manualSyncNow(){
+  if(!isSyncConfigured()){
+    saveSyncConfigAndConnect();
+  } else {
+    syncPull(false);
+  }
+}
+
+function copySyncBundle(){
+  var token = document.getElementById('sync-token-inp').value.trim() || SYNC_CFG.token;
+  var gistId = document.getElementById('sync-gist-inp').value.trim() || SYNC_CFG.gistId;
+  if(!token || !gistId){
+    toast('请先完成当前设备的同步连接');
+    return;
+  }
+  var bundle = 'PULSE_SYNC:' + btoa(JSON.stringify({ token: token, gistId: gistId }));
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(bundle).then(function(){
+      toast('配置码已复制，去另一台设备粘贴即可');
+    }).catch(function(){
+      window.prompt('复制下面这段配置码到另一台设备：', bundle);
+    });
+  } else {
+    window.prompt('复制下面这段配置码到另一台设备：', bundle);
+  }
+}
+
+function importSyncBundle(){
+  var raw = window.prompt('请粘贴从另一台设备复制的「跨端配置码」：');
+  if(!raw) return;
+  try {
+    var clean = raw.trim().replace(/^PULSE_SYNC:/, '');
+    var obj = JSON.parse(atob(clean));
+    if(!obj.token || !obj.gistId) throw new Error('无效配置码');
+    document.getElementById('sync-token-inp').value = obj.token;
+    document.getElementById('sync-gist-inp').value = obj.gistId;
+    saveSyncConfigAndConnect();
+  } catch(e){
+    toast('配置码格式不对，请重新复制');
+  }
+}
+
+function disconnectSync(){
+  if(!window.confirm('确定断开云端同步吗？本地数据会完整保留。')) return;
+  SYNC_CFG = { token: '', gistId: '' };
+  saveLS('sync_cfg', SYNC_CFG);
+  SYNC.lastSyncedAt = 0;
+  SYNC.lastCloudUpdatedAt = 0;
+  saveLS('last_synced_at', 0);
+  saveLS('last_cloud_updated_at', 0);
+  setSyncState('unconfigured');
+  closeSyncModal();
+  toast('已断开云端同步');
+}
+
+/* 监听前后台切换、窗口聚焦、网络恢复、定时拉取 */
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && isSyncConfigured()){
+    syncPull(true);
+  }
+});
+window.addEventListener('focus', function(){
+  if(isSyncConfigured()) syncPull(true);
+});
+window.addEventListener('online', function(){
+  if(isSyncConfigured()) syncPull(true);
+});
+setInterval(function(){
+  if(document.visibilityState === 'visible' && isSyncConfigured() && !SYNC.inFlight){
+    syncPull(true);
+  }
+}, 60000);
+
+/* ================= 本地持久化 + 自动触发云推送 ================= */
+function persist(touchedDayISO){
+  var ts = Date.now();
+  S.updatedAt = ts;
+  if(touchedDayISO && S.days[touchedDayISO]){
+    S.days[touchedDayISO]._ts = ts;
+  }
+  saveLocalOnly();
+  scheduleSyncPush(1200);
 }
 
 function getDay(iso){
   if(!S.days[iso]){
-    S.days[iso] = { sleep: false, core: {}, subs: {}, misc: [] };
+    S.days[iso] = { sleep: false, core: {}, subs: {}, misc: [], _ts: 0 };
   }
   return S.days[iso];
+}
+
+/* 关键改动 2：判断某天是否有「自己手动添加且尚未完成的任务」（杂项 + 子任务） */
+function hasPendingCustomTasks(iso){
+  var d = S.days[iso];
+  if(!d) return false;
+  if(d.misc && d.misc.some(function(m){ return !m.done; })) return true;
+  if(d.subs){
+    var keys = Object.keys(d.subs);
+    for(var i = 0; i < keys.length; i++){
+      var arr = d.subs[keys[i]];
+      if(arr && arr.some(function(s){ return !s.done; })) return true;
+    }
+  }
+  return false;
 }
 
 function getDayScore(iso){
@@ -2579,7 +3245,10 @@ function setTab(t){
     else if(S.drawerOpen && dx <= -45) closeDrawer();
   }, { passive: true });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && S.drawerOpen) closeDrawer();
+    if(e.key === 'Escape'){
+      if(document.getElementById('sync-modal-mask').classList.contains('open')) closeSyncModal();
+      else if(S.drawerOpen) closeDrawer();
+    }
   });
 })();
 
@@ -2689,7 +3358,6 @@ var _justSwiped = false;
     if(!isTouch) onEnd();
   });
 
-  /* 若某行处于已左滑展开状态，点击其前景区先收起而不是误勾选 */
   document.addEventListener('click', function(e){
     if(_justSwiped){
       e.preventDefault();
@@ -2715,7 +3383,7 @@ function toggleSleep(){
   var d = getDay(S.selDate);
   d.sleep = !d.sleep;
   playCheckSound(d.sleep);
-  persist();
+  persist(S.selDate);
   render();
   checkDayVictory(wasAllDone);
 }
@@ -2724,7 +3392,7 @@ function toggleCore(cid){
   var d = getDay(S.selDate);
   d.core[cid] = !d.core[cid];
   playCheckSound(d.core[cid]);
-  persist();
+  persist(S.selDate);
   render();
   checkDayVictory(wasAllDone);
 }
@@ -2746,7 +3414,7 @@ function addSub(cid){
   if(!d.subs[cid]) d.subs[cid] = [];
   d.subs[cid].push({ id: 's' + Date.now(), text: txt, done: false });
   S.addingSubFor = null;
-  persist();
+  persist(S.selDate);
   render();
 }
 function toggleSub(cid, sid){
@@ -2760,14 +3428,14 @@ function toggleSub(cid, sid){
     }
   });
   playCheckSound(nextVal);
-  persist();
+  persist(S.selDate);
   render();
 }
 function delSub(cid, sid){
   var d = getDay(S.selDate);
   if(!d.subs[cid]) return;
   d.subs[cid] = d.subs[cid].filter(function(x){ return x.id !== sid; });
-  persist();
+  persist(S.selDate);
   render();
 }
 function addMisc(){
@@ -2778,7 +3446,7 @@ function addMisc(){
   inp.value = '';
   var d = getDay(S.selDate);
   d.misc.push({ id: 'm' + Date.now(), text: txt, done: false });
-  persist();
+  persist(S.selDate);
   render();
 }
 function toggleMisc(mid){
@@ -2792,7 +3460,7 @@ function toggleMisc(mid){
     }
   });
   playCheckSound(nextVal);
-  persist();
+  persist(S.selDate);
   render();
   checkDayVictory(wasAllDone);
 }
@@ -2800,7 +3468,7 @@ function delMisc(mid){
   var wasAllDone = isDayAllDone(S.selDate);
   var d = getDay(S.selDate);
   d.misc = d.misc.filter(function(x){ return x.id !== mid; });
-  persist();
+  persist(S.selDate);
   render();
   checkDayVictory(wasAllDone);
 }
@@ -2959,6 +3627,9 @@ document.getElementById('import-file').addEventListener('change', function(e){
 /* ================= 渲染抽屉 ================= */
 function renderDrawer(){
   var cur = currentSprint();
+  var info = getSyncBadgeInfo();
+  var dotColor = info.cls === 'synced' ? 'var(--green)' : (info.cls === 'syncing' ? 'var(--amber)' : (info.cls === 'error' ? 'var(--danger)' : '#A1A1AA'));
+
   var h = '';
   h += '<div class="drawer-brand"><h2>PULSE</h2><p class="num">' + cur.num + '/' + FLAT.length + '周</p></div>';
   h += '<div class="drawer-nav">'
@@ -2968,8 +3639,9 @@ function renderDrawer(){
     + '<button class="'+(S.tab==='mainline'?'on':'')+'" onclick="setTab(\'mainline\')"><span>主线</span><span class="sub-lbl">人生主干</span></button>'
     + '</div>';
   h += '<div class="drawer-foot">'
-    + '<button onclick="exportData()">导出数据备份</button>'
-    + '<button onclick="triggerImport()">导入恢复备份</button>'
+    + '<button onclick="openSyncModal()"><span>GitHub 云端同步</span><span id="drawer-sync-tag" class="drawer-sync-tag"><span style="width:6px;height:6px;border-radius:99px;background:'+dotColor+';display:inline-block"></span>'+info.label+'</span></button>'
+    + '<button onclick="exportData()"><span>导出数据备份</span></button>'
+    + '<button onclick="triggerImport()"><span>导入恢复备份</span></button>'
     + '</div>';
   document.getElementById('drawer').innerHTML = h;
 }
@@ -3076,13 +3748,15 @@ function renderDay(){
   /* 底部日期切换条 */
   var headY = S.calExpanded ? S.calY : selDt.getFullYear();
   var headM = S.calExpanded ? S.calM : selDt.getMonth();
+  var syncInfo = getSyncBadgeInfo();
 
   h += '<div class="card card-pad">';
   h += '<div class="date-strip-head">'
     + '<button class="month-toggle'+(S.calExpanded?' open':'')+'" onclick="toggleCalExpand()">'
     + '<span class="num">'+headY+'年 '+(headM+1)+'月</span><span class="tri">▼</span>'
     + '</button>'
-    + '<span class="sync-pill"><span class="sync-dot"></span>已同步</span>'
+    + '<button id="sync-pill-btn" class="sync-pill '+syncInfo.cls+'" onclick="onSyncPillClick()" title="点击同步或配置 GitHub 云端同步">'
+    + '<span class="sync-dot"></span>'+syncInfo.label+'</button>'
     + '</div>';
 
   h += '<div class="wk-labels"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>';
@@ -3097,8 +3771,9 @@ function renderDay(){
       var isOther = curD.getMonth() !== selDt.getMonth();
       var isSel = iso === S.selDate;
       var isToday = iso === TODAY_ISO;
-      var hasAct = getDayScore(iso).done > 0;
-      h += '<button class="wk-day'+(isOther?' other':'')+(isSel?' sel':'')+(isToday?' today':'')+(hasAct?' has-act':'')+'" onclick="selectDate(\''+iso+'\')">'
+      /* 仅当自己添加的任务存在未完成项时显示小圆点 */
+      var hasPendingCustom = hasPendingCustomTasks(iso);
+      h += '<button class="wk-day'+(isOther?' other':'')+(isSel?' sel':'')+(isToday?' today':'')+(hasPendingCustom?' has-act':'')+'" onclick="selectDate(\''+iso+'\')">'
         + '<span class="wk-day-num num">'+curD.getDate()+'</span>'
         + '<span class="wk-dot"></span></button>';
     }
@@ -3113,8 +3788,9 @@ function renderDay(){
       var iso2 = S.calY + '-' + String(S.calM+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
       var isSel2 = iso2 === S.selDate;
       var isToday2 = iso2 === TODAY_ISO;
-      var hasAct2 = getDayScore(iso2).done > 0;
-      h += '<button class="wk-day'+(isSel2?' sel':'')+(isToday2?' today':'')+(hasAct2?' has-act':'')+'" onclick="selectDate(\''+iso2+'\')">'
+      /* 仅当自己添加的任务存在未完成项时显示小圆点 */
+      var hasPendingCustom2 = hasPendingCustomTasks(iso2);
+      h += '<button class="wk-day'+(isSel2?' sel':'')+(isToday2?' today':'')+(hasPendingCustom2?' has-act':'')+'" onclick="selectDate(\''+iso2+'\')">'
         + '<span class="wk-day-num num">'+day+'</span>'
         + '<span class="wk-dot"></span></button>';
     }
@@ -3327,7 +4003,6 @@ function renderMonth(){
 function renderMainline(){
   var h = '';
 
-  /* 顶部总纲 Hero 卡 */
   h += '<div class="ml-hero">'
     + '<div class="ml-hero-top">'
     + '<div><h1>主干线</h1><div class="ml-hero-sub">以链上研究为核 · 让一切能力各归其位</div></div>'
@@ -3340,7 +4015,6 @@ function renderMainline(){
     + '<span class="ml-reward-pill">Go abroad</span>'
     + '</div></div>';
 
-  /* 卡片 1：链上 · 主轴 */
   h += '<div class="card card-pad">'
     + '<div class="ml-card-head">'
     + '<div><div class="ml-card-title">链上</div><div class="ml-card-sub">保持输出</div></div>'
@@ -3387,7 +4061,6 @@ function renderMainline(){
     + '<div class="v">成为某个方向里，别人绕不过去的人。</div>'
     + '</div></div>';
 
-  /* 卡片 2：英语 · 放大器 */
   h += '<div class="card card-pad">'
     + '<div class="ml-card-head">'
     + '<div><div class="ml-card-title">英语</div><div class="ml-card-sub">保持输出</div></div>'
@@ -3422,7 +4095,6 @@ function renderMainline(){
     + '<div class="ml-item">产出可回听、可核对</div>'
     + '</div></div></div>';
 
-  /* 卡片 3：锻炼 · 底盘 */
   h += '<div class="card card-pad">'
     + '<div class="ml-card-head">'
     + '<div><div class="ml-card-title">锻炼</div><div class="ml-card-sub">保持输出</div></div>'
@@ -3431,7 +4103,6 @@ function renderMainline(){
     + '<div class="ml-green-box">通过<b>力量训练、活动量管理、恢复和饮食稳定</b>，让身体成为高强度认知工作的支撑系统，体脂率维持在 <b>20% 左右</b>。</div>'
     + '</div>';
 
-  /* 底部信念金句 */
   h += '<div class="ml-quote">'
     + '<div class="qm">“</div>'
     + '<p>我不需要复制别人的忙碌，我只需要对自己的<b>进展</b>忠诚。</p>'
@@ -4177,6 +4848,9 @@ function render(){
   S.openStage = cur.stage.id;
   S.openSprint = cur.id;
   render();
+  if(isSyncConfigured()){
+    syncPull(true);
+  }
 })();
 </script>
 </body>
