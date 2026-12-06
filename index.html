@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="PULSE" />
@@ -32,7 +32,6 @@
       ctx.closePath();
     }
 
-    /* 1. 冰岛暗夜高原天幕背景 */
     var sky = ctx.createLinearGradient(0, 0, 0, H);
     sky.addColorStop(0, '#070B10');
     sky.addColorStop(0.42, '#111A24');
@@ -42,7 +41,6 @@
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    /* 背景冷月光云雾逆光（勾勒车顶硬朗轮廓） */
     var rimLight = ctx.createRadialGradient(256, 178, 25, 256, 210, 265);
     rimLight.addColorStop(0, 'rgba(175, 215, 245, 0.24)');
     rimLight.addColorStop(0.45, 'rgba(110, 155, 195, 0.09)');
@@ -50,7 +48,6 @@
     ctx.fillStyle = rimLight;
     ctx.fillRect(0, 0, W, H);
 
-    /* 远景冷峻雪山轮廓 */
     ctx.fillStyle = 'rgba(8, 13, 19, 0.72)';
     ctx.beginPath();
     ctx.moveTo(0, 355);
@@ -65,7 +62,6 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 湿润玄武岩地面 */
     var ground = ctx.createLinearGradient(0, 360, 0, H);
     ground.addColorStop(0, '#0E1319');
     ground.addColorStop(0.4, '#080B0E');
@@ -73,7 +69,6 @@
     ctx.fillStyle = ground;
     ctx.fillRect(0, 364, W, 148);
 
-    /* 车底真实浓重阴影 */
     var underShadow = ctx.createRadialGradient(256, 412, 25, 256, 412, 215);
     underShadow.addColorStop(0, 'rgba(0, 0, 0, 0.98)');
     underShadow.addColorStop(0.7, 'rgba(0, 0, 0, 0.78)');
@@ -81,7 +76,6 @@
     ctx.fillStyle = underShadow;
     ctx.fillRect(20, 372, 472, 90);
 
-    /* 2. 宽体全地形 AT 越野胎（左右宽轮距外抛姿态） */
     function drawTire(x, y, w, h) {
       var tg = ctx.createLinearGradient(x, y, x + w, y);
       tg.addColorStop(0, '#0A0D10');
@@ -90,7 +84,6 @@
       ctx.fillStyle = tg;
       rr(x, y, w, h, 10);
       ctx.fill();
-      /* 粗犷 AT 胎肩花纹块 */
       ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
       for (var row = 0; row < 5; row++) {
         ctx.fillRect(x + 4, y + 16 + row * 12, 10, 6);
@@ -103,17 +96,14 @@
     drawTire(74, 344, 64, 78);
     drawTire(374, 344, 64, 78);
 
-    /* 3. 车顶远征行李架 + 顶部 4 颗隐约琥珀/冰白越野射灯 */
     ctx.fillStyle = '#0B0E12';
     rr(128, 108, 256, 12, 4);
     ctx.fill();
     ctx.fillStyle = 'rgba(210, 232, 255, 0.25)';
     ctx.fillRect(134, 109, 244, 2);
-    /* 支架柱 */
     ctx.fillStyle = '#181E25';
     ctx.fillRect(142, 118, 9, 14);
     ctx.fillRect(361, 118, 9, 14);
-    /* 顶部射灯组 */
     [186, 232, 280, 326].forEach(function(lx) {
       ctx.fillStyle = '#12161B';
       rr(lx - 13, 98, 26, 11, 3);
@@ -127,7 +117,6 @@
       ctx.restore();
     });
 
-    /* 4. 硬派方正座舱（圣托里尼黑金属漆高光） */
     var roofGrad = ctx.createLinearGradient(0, 122, 0, 226);
     roofGrad.addColorStop(0, '#3C4754');
     roofGrad.addColorStop(0.18, '#1E252E');
@@ -145,7 +134,6 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 车顶金属冷光轮廓线 */
     ctx.strokeStyle = 'rgba(215, 235, 255, 0.36)';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -153,7 +141,6 @@
     ctx.lineTo(372, 126);
     ctx.stroke();
 
-    /* 5. 高耸前挡风玻璃 + 真实天空金属斜反光 + 车内后视镜剪影 */
     var glassGrad = ctx.createLinearGradient(135, 138, 375, 222);
     glassGrad.addColorStop(0, '#090F17');
     glassGrad.addColorStop(0.32, '#1A2736');
@@ -169,7 +156,6 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 玻璃冷白高光反射带 */
     var sheen = ctx.createLinearGradient(160, 142, 260, 214);
     sheen.addColorStop(0, 'rgba(210, 235, 255, 0.16)');
     sheen.addColorStop(1, 'rgba(210, 235, 255, 0.01)');
@@ -182,7 +168,6 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 车内后视镜与座椅头枕隐约轮廓 */
     ctx.fillStyle = '#06090C';
     rr(241, 152, 30, 11, 3);
     ctx.fill();
@@ -191,7 +176,6 @@
     rr(165, 184, 38, 28, 8); ctx.fill();
     rr(309, 184, 38, 28, 8); ctx.fill();
 
-    /* 6. 卫士标志性方正宽大外后视镜 */
     function drawMirror(isLeft) {
       var mx = isLeft ? 58 : 412;
       var armX = isLeft ? 98 : 398;
@@ -214,7 +198,6 @@
     drawMirror(true);
     drawMirror(false);
 
-    /* 7. 宽体肌肉感前车身 + 蚌壳式引擎盖（Clamshell Hood） */
     var bodyGrad = ctx.createLinearGradient(0, 212, 0, 380);
     bodyGrad.addColorStop(0, '#394552');
     bodyGrad.addColorStop(0.14, '#202730');
@@ -224,7 +207,6 @@
     rr(76, 214, 360, 154, 22);
     ctx.fill();
 
-    /* 宽体轮眉外扩微光 */
     ctx.strokeStyle = 'rgba(210, 232, 255, 0.26)';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -232,7 +214,6 @@
     ctx.lineTo(416, 216);
     ctx.stroke();
 
-    /* 引擎盖中央肌肉隆起曲面高光 */
     var hoodHighlight = ctx.createLinearGradient(156, 214, 356, 246);
     hoodHighlight.addColorStop(0, 'rgba(255,255,255,0)');
     hoodHighlight.addColorStop(0.25, 'rgba(195,222,248,0.16)');
@@ -248,28 +229,23 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 引擎盖两侧经典防滑花纹踏板块（Checker Plate） */
     ctx.fillStyle = 'rgba(5, 7, 10, 0.58)';
     rr(92, 224, 52, 10, 3); ctx.fill();
     rr(368, 224, 52, 10, 3); ctx.fill();
 
-    /* 立体拉丝金属 DEFENDER 引擎盖徽标字样 */
     ctx.fillStyle = 'rgba(226, 236, 246, 0.72)';
     ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('D  E  F  E  N  D  E  R', 256, 244);
 
-    /* 8. 熏黑立体前中网 + 金属哑光饰条 + 标志性偏置绿色路虎徽标 */
     ctx.fillStyle = '#07090C';
     rr(88, 254, 336, 72, 10);
     ctx.fill();
 
-    /* 上细长进气格栅 */
     ctx.fillStyle = '#181E26';
     rr(176, 261, 160, 7, 3); ctx.fill();
 
-    /* 标志性厚重哑光钛灰横条 */
     var barGrad = ctx.createLinearGradient(174, 278, 338, 304);
     barGrad.addColorStop(0, '#262E37');
     barGrad.addColorStop(0.5, '#434F5D');
@@ -279,11 +255,9 @@
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     ctx.fillRect(178, 282, 156, 2);
 
-    /* 下进气细条 */
     ctx.fillStyle = '#151B22';
     rr(178, 308, 156, 8, 3); ctx.fill();
 
-    /* 右侧偏置经典暗绿椭圆 Land Rover 徽标（点睛真车细节） */
     ctx.save();
     ctx.beginPath();
     ctx.ellipse(321, 290, 11, 6, 0, 0, Math.PI * 2);
@@ -294,9 +268,7 @@
     ctx.stroke();
     ctx.restore();
 
-    /* 9. 灵魂焦点：L663 矩阵 LED 大灯 + 真实体积光晕与镜头光斑 */
     function drawHeadlight(cx, cy, isLeft) {
-      /* 深邃熏黑灯腔 */
       ctx.fillStyle = '#040608';
       rr(cx - 38, cy - 28, 76, 56, 9);
       ctx.fill();
@@ -304,7 +276,6 @@
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      /* 体积光外散冷白光晕（模拟真实夜拍大灯眩光） */
       var flare = ctx.createRadialGradient(cx, cy, 4, cx, cy, 86);
       flare.addColorStop(0, 'rgba(235, 248, 255, 0.72)');
       flare.addColorStop(0.24, 'rgba(165, 222, 255, 0.34)');
@@ -315,7 +286,6 @@
       ctx.arc(cx, cy, 86, 0, Math.PI * 2);
       ctx.fill();
 
-      /* 电影感水平细长镜头拉丝炫光（Anamorphic Lens Flare） */
       var streak = ctx.createLinearGradient(cx - 95, cy, cx + 95, cy);
       streak.addColorStop(0, 'rgba(150, 215, 255, 0)');
       streak.addColorStop(0.35, 'rgba(185, 232, 255, 0.26)');
@@ -325,28 +295,23 @@
       ctx.fillStyle = streak;
       ctx.fillRect(cx - 95, cy - 1.5, 190, 3);
 
-      /* 精准还原 Defender 110 上下半圆 LED 日行灯 + 中心高亮度透镜 */
       ctx.save();
       ctx.shadowColor = 'rgba(190, 236, 255, 1)';
       ctx.shadowBlur = 16;
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 4.8;
       ctx.lineCap = 'round';
-      /* 上半圆弧 */
       ctx.beginPath();
       ctx.arc(cx, cy, 18.5, 1.15 * Math.PI, 1.85 * Math.PI);
       ctx.stroke();
-      /* 下半圆弧 */
       ctx.beginPath();
       ctx.arc(cx, cy, 18.5, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.stroke();
 
-      /* 中心圆形+方形复合高能 LED 透镜 */
       ctx.fillStyle = '#FFFFFF';
       rr(cx - 8, cy - 8, 16, 16, 4);
       ctx.fill();
 
-      /* 外侧竖条示宽灯 + 内侧方形辅灯 */
       var outerX = isLeft ? cx - 30 : cx + 25;
       var innerX = isLeft ? cx + 24 : cx - 31;
       rr(outerX, cy - 13, 4.5, 26, 2);
@@ -359,7 +324,6 @@
     drawHeadlight(130, 290, true);
     drawHeadlight(382, 290, false);
 
-    /* 10. 硬核重装前保险杠 + 雾灯 + 钛银护板 + 一对鲜红越野拖车钩 */
     var bumperGrad = ctx.createLinearGradient(0, 324, 0, 386);
     bumperGrad.addColorStop(0, '#222A33');
     bumperGrad.addColorStop(0.35, '#13171D');
@@ -368,7 +332,6 @@
     rr(72, 326, 368, 56, 13);
     ctx.fill();
 
-    /* 保险杠上沿锐利金属高光线 */
     ctx.strokeStyle = 'rgba(210, 232, 255, 0.22)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -376,14 +339,12 @@
     ctx.lineTo(426, 328);
     ctx.stroke();
 
-    /* 下进气黑洞格栅 */
     ctx.fillStyle = '#06080A';
     rr(154, 338, 204, 24, 6);
     ctx.fill();
     ctx.fillStyle = '#192028';
     ctx.fillRect(162, 349, 188, 3.5);
 
-    /* 两侧高穿透 LED 雾灯 */
     ctx.save();
     ctx.shadowColor = 'rgba(205, 238, 255, 0.9)';
     ctx.shadowBlur = 12;
@@ -392,7 +353,6 @@
     rr(386, 346, 28, 7, 3); ctx.fill();
     ctx.restore();
 
-    /* 标志性拉丝钛银下护板 (Skid Plate) */
     var skidGrad = ctx.createLinearGradient(148, 368, 364, 404);
     skidGrad.addColorStop(0, '#4E5863');
     skidGrad.addColorStop(0.32, '#96A5B4');
@@ -408,11 +368,9 @@
     ctx.closePath();
     ctx.fill();
 
-    /* 护板底部暗部折角 */
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
     ctx.fillRect(166, 395, 180, 7);
 
-    /* 两个外露暗红色重型越野拖车钩（瞬间拉满硬派真实越野灵魂！） */
     [186, 326].forEach(function(hx) {
       ctx.save();
       ctx.strokeStyle = '#C81E1E';
@@ -428,7 +386,6 @@
       ctx.restore();
     });
 
-    /* 11. 湿润黑石地面上的真实车灯与红钩倒影 */
     function drawReflection(rx, color, rw, rh) {
       var rg = ctx.createRadialGradient(rx, 434, 4, rx, 444, rw);
       rg.addColorStop(0, color);
@@ -443,7 +400,6 @@
     drawReflection(186, 'rgba(220, 38, 38, 0.18)', 22, 12);
     drawReflection(326, 'rgba(220, 38, 38, 0.18)', 22, 12);
 
-    /* 12. 底部暗刻低调 110 编号 */
     ctx.fillStyle = 'rgba(215, 228, 240, 0.72)';
     ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
     ctx.textAlign = 'center';
@@ -490,6 +446,7 @@
   --slate-tint: #F8FAFC;
   --slate-border: #CBD5E1;
   --green: #10B981;
+  --danger: #EF4444;
   --radius: 16px;
 }
 
@@ -498,6 +455,10 @@
   padding: 0;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -514,6 +475,10 @@ button, input, textarea {
   border: none;
   background: none;
   color: inherit;
+}
+/* 防止 iOS 输入框自动放大：所有输入框强制 >= 16px */
+input, textarea {
+  font-size: 16px;
 }
 button { cursor: pointer; }
 .num { font-variant-numeric: tabular-nums; }
@@ -711,6 +676,56 @@ button { cursor: pointer; }
   color: #FFFFFF;
 }
 
+/* ================= 左滑删除容器（无右侧 × 误触） ================= */
+.swipe-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  margin-bottom: 9px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.swipe-wrap.sub-swipe {
+  border-radius: 8px;
+  margin-bottom: 3px;
+}
+.swipe-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--danger);
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  z-index: 1;
+}
+.swipe-del-btn {
+  width: 76px;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.02em;
+}
+.swipe-wrap.sub-swipe .swipe-del-btn {
+  width: 64px;
+  font-size: 12px;
+}
+.swipe-fg {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.swipe-wrap .d-row-wrap {
+  margin-bottom: 0;
+  background: #FCFCFB;
+}
+.swipe-wrap .d-row-wrap.done {
+  background: var(--bg);
+}
+
 /* ================= 1. 日视图 ================= */
 .d-row-wrap {
   border: 1px solid var(--border);
@@ -781,27 +796,21 @@ button { cursor: pointer; }
   border-color: var(--obsidian);
   color: #FFFFFF;
 }
-.d-del {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  color: var(--ink-3);
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.d-del:hover { background: var(--surface-subtle); color: var(--ink); }
 
 .sub-list {
   border-top: 1px dashed var(--border);
-  padding: 6px 14px 10px 47px;
+  padding: 6px 12px 10px 45px;
 }
 .sub-item {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 0;
+  padding: 6px 4px;
+  background: #FCFCFB;
+  border-radius: 8px;
+}
+.d-row-wrap.done .sub-item {
+  background: var(--bg);
 }
 .sub-btn {
   flex: 1;
@@ -809,7 +818,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 8px;
   text-align: left;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-2);
 }
 .sub-chk {
@@ -832,8 +841,6 @@ button { cursor: pointer; }
   text-decoration: line-through;
   color: var(--ink-3);
 }
-.sub-del { font-size: 14px; color: var(--ink-3); padding: 0 4px; }
-.sub-del:hover { color: var(--ink); }
 
 .sub-add-box {
   display: flex;
@@ -847,7 +854,7 @@ button { cursor: pointer; }
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: 16px;
   outline: none;
 }
 .sub-add-box input:focus { border-color: var(--obsidian); }
@@ -856,8 +863,9 @@ button { cursor: pointer; }
   border-radius: 8px;
   background: var(--obsidian);
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .misc-input-wrap {
@@ -876,15 +884,19 @@ button { cursor: pointer; }
 }
 .misc-input-wrap input {
   flex: 1;
-  font-size: 13.5px;
+  font-size: 16px;
   padding: 8px 0;
   outline: none;
+  min-width: 0;
 }
-.misc-input-wrap input::placeholder { color: var(--ink-3); }
+.misc-input-wrap input::placeholder {
+  color: var(--ink-3);
+  font-size: 14px;
+}
 .misc-save-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: var(--obsidian);
   color: #FFFFFF;
   font-size: 14px;
@@ -995,7 +1007,7 @@ button { cursor: pointer; }
 }
 .mini-cal-nav button:hover { background: var(--surface-subtle); }
 
-/* ================= 2. 周视图（深石板蓝灰 + 清晰浅色阅读区） ================= */
+/* ================= 2. 周视图 ================= */
 .wk-total-head {
   display: flex;
   align-items: center;
@@ -1042,7 +1054,6 @@ button { cursor: pointer; }
 .pbar > div { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
 .pbar-row span { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
 
-/* 当前阶段卡片 */
 .card.cur-stage {
   background: #FFFFFF;
   border: 1.5px solid var(--slate-dark);
@@ -1074,7 +1085,6 @@ button { cursor: pointer; }
   background: #FAFAFA;
 }
 
-/* 每一周的整体容器 */
 .sp-wrap {
   border-radius: 14px;
   margin-bottom: 6px;
@@ -1083,7 +1093,6 @@ button { cursor: pointer; }
 }
 .sp-wrap:last-child { margin-bottom: 0; }
 
-/* 当前周：深石板蓝灰顶栏 + 清晰白底内容区 */
 .sp-wrap.cur-week {
   background: #FFFFFF;
   border: 1.5px solid var(--slate-dark);
@@ -1107,7 +1116,6 @@ button { cursor: pointer; }
 .sp-item.alldone .ti { color: var(--ink-3); text-decoration: line-through; }
 .sp-item.future { opacity: 0.65; }
 
-/* 当前周顶栏：深石板灰蓝 */
 .sp-wrap.cur-week .sp-item {
   display: block;
   padding: 16px 16px 14px;
@@ -1131,7 +1139,6 @@ button { cursor: pointer; }
 .cur-prog .fg { height: 100%; border-radius: 99px; background: #FFFFFF; }
 .cur-prog span { font-size: 12px; font-weight: 700; color: #F1F5F9; }
 
-/* 展开的周详情：清爽高可读性浅底 */
 .sp-detail {
   padding: 14px 15px 16px;
   background: #FFFFFF;
@@ -1142,7 +1149,6 @@ button { cursor: pointer; }
   background: #FFFFFF;
 }
 
-/* 合并说明框：清爽冷浅灰 */
 .unified-meta {
   background: var(--slate-tint);
   border: 1px solid #E2E8F0;
@@ -1157,7 +1163,6 @@ button { cursor: pointer; }
 .unified-meta .m-line:last-child { margin-bottom: 0; }
 .unified-meta .m-k { font-weight: 700; color: var(--slate-dark); margin-right: 6px; }
 
-/* 周任务项 */
 .task {
   width: 100%;
   display: flex;
@@ -1187,7 +1192,6 @@ button { cursor: pointer; }
 .task .txt { font-size: 13.5px; color: #1E293B; line-height: 1.55; flex: 1; }
 .task.done .txt { text-decoration: line-through; color: #94A3B8; }
 
-/* 提示与备忘 */
 .mini-note {
   margin-top: 10px;
   background: var(--slate-soft);
@@ -1226,8 +1230,8 @@ button { cursor: pointer; }
   background: var(--bg);
   border: 1px solid var(--border);
   padding: 10px 12px;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
   resize: vertical;
   min-height: 82px;
   outline: none;
@@ -1307,7 +1311,206 @@ button { cursor: pointer; }
   color: var(--ink-2);
 }
 
-/* 阶段点与进度条：统一深石板阶梯 */
+/* ================= 4. 主线视图（人生主干线 · 移动端精排） ================= */
+.ml-hero {
+  background: linear-gradient(135deg, #161C2E 0%, #1F2937 52%, #131B26 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+.ml-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ml-hero h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ml-hero-sub {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-top: 3px;
+}
+.ml-hero-badge {
+  background: #FFFFFF;
+  color: #111827;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ml-hero-desc {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #E2E8F0;
+  line-height: 1.7;
+}
+.ml-hero-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ml-hero-tags .lbl {
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+.ml-reward-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.ml-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ml-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ml-card-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+.ml-role-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.ml-role-pill.blue { background: #EFF6FF; color: #2563EB; }
+.ml-role-pill.amber { background: #FFF7ED; color: #D97706; }
+.ml-role-pill.green { background: #ECFDF5; color: #059669; }
+
+.ml-flow-box {
+  background: #F4F7FF;
+  border: 1px solid #DBEAFE;
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1D4ED8;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+.ml-green-box {
+  background: #ECFDF5;
+  border: 1px solid #D1FAE5;
+  border-radius: 11px;
+  padding: 13px 14px;
+  font-size: 13.5px;
+  color: #065F46;
+  line-height: 1.7;
+}
+.ml-green-box b {
+  color: #047857;
+  font-weight: 800;
+}
+
+.ml-sec {
+  margin-bottom: 13px;
+}
+.ml-sec:last-child {
+  margin-bottom: 0;
+}
+.ml-sec-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ml-sec-title span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.ml-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ml-items.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.ml-item {
+  background: #F6F7F9;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.ml-final-box {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #0D2922 0%, #103A30 55%, #0B201B 100%);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  color: #FFFFFF;
+}
+.ml-final-box .k {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #6EE7B7;
+  margin-bottom: 4px;
+}
+.ml-final-box .v {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ml-quote {
+  background: linear-gradient(135deg, #211D18 0%, #171923 55%, #12141C 100%);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  text-align: center;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+.ml-quote .qm {
+  font-size: 16px;
+  color: #64748B;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ml-quote p {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+.ml-quote b {
+  color: #F59E0B;
+}
+
+/* 阶段点与进度条 */
 .c-s0 { background: #1E293B; }
 .c-s1 { background: #334155; }
 .c-s2 { background: #475569; }
@@ -1332,8 +1535,7 @@ button { cursor: pointer; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ================= 4. 60秒小杰专属胜利庆祝系统 ================= */
-/* 浅色模式下自动拉起的夜空幕布，让烟花光芒拉满 */
+/* ================= 60秒小杰专属胜利庆祝系统 ================= */
 .victory-backdrop {
   position: fixed;
   inset: 0;
@@ -1347,7 +1549,6 @@ button { cursor: pointer; }
   opacity: 1;
 }
 
-/* 全屏烟花画布 */
 #confettiCanvas {
   position: fixed;
   inset: 0;
@@ -1357,7 +1558,6 @@ button { cursor: pointer; }
   z-index: 998;
 }
 
-/* 开场冲击波 */
 .clear-shockwave {
   position: fixed;
   top: 50%;
@@ -1380,7 +1580,6 @@ button { cursor: pointer; }
   100% { transform: scale(14); opacity: 0; }
 }
 
-/* 60秒多语言鼓励卡片（顶部居中悬浮，不遮挡操作） */
 .cheer-stage {
   position: fixed;
   top: max(26px, env(safe-area-inset-top));
@@ -1441,7 +1640,6 @@ button { cursor: pointer; }
   line-height: 1.45;
 }
 
-/* 底部 60 秒庆祝控制胶囊 */
 .victory-pill {
   position: fixed;
   bottom: max(24px, env(safe-area-inset-bottom));
@@ -1494,7 +1692,6 @@ button { cursor: pointer; }
   color: #ffffff;
 }
 
-/* 任务卡片庆祝脉冲动画 */
 .card.clear-pulse {
   animation: cardCelebrate 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1552,6 +1749,77 @@ button { cursor: pointer; }
 <input type="file" id="import-file" accept=".json" style="display:none" />
 
 <script>
+/* ================= 清脆机械「咔哒」勾选音效引擎 ================= */
+var _sfxCtx = null;
+function getSfxCtx(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!_sfxCtx) _sfxCtx = new AC();
+  if(_sfxCtx.state === 'suspended') _sfxCtx.resume();
+  return _sfxCtx;
+}
+function playCheckSound(isChecked){
+  try {
+    var ctx = getSfxCtx();
+    if(!ctx) return;
+    var t = ctx.currentTime;
+    if(isChecked){
+      /* 1. 高频清脆机械瞬态（咔） */
+      var len = Math.floor(ctx.sampleRate * 0.02);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for(var i = 0; i < len; i++){
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4);
+      }
+      var noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(3400, t);
+      bp.Q.setValueAtTime(1.8, t);
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.58, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
+      noise.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+      noise.start(t);
+
+      /* 2. 机械开关主体敲击（脆感） */
+      var osc1 = ctx.createOscillator();
+      var g1 = ctx.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(1950, t);
+      osc1.frequency.exponentialRampToValueAtTime(460, t + 0.026);
+      g1.gain.setValueAtTime(0.32, t);
+      g1.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      osc1.connect(g1); g1.connect(ctx.destination);
+      osc1.start(t); osc1.stop(t + 0.03);
+
+      /* 3. 落锁清亮回弹（哒） */
+      var osc2 = ctx.createOscillator();
+      var g2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(2520, t + 0.024);
+      osc2.frequency.exponentialRampToValueAtTime(1620, t + 0.072);
+      g2.gain.setValueAtTime(0.001, t + 0.022);
+      g2.gain.linearRampToValueAtTime(0.22, t + 0.027);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.082);
+      osc2.connect(g2); g2.connect(ctx.destination);
+      osc2.start(t + 0.022); osc2.stop(t + 0.086);
+    } else {
+      /* 取消勾选：轻柔低沉释放音 */
+      var uOsc = ctx.createOscillator();
+      var uG = ctx.createGain();
+      uOsc.type = 'triangle';
+      uOsc.frequency.setValueAtTime(560, t);
+      uOsc.frequency.exponentialRampToValueAtTime(260, t + 0.024);
+      uG.gain.setValueAtTime(0.14, t);
+      uG.gain.exponentialRampToValueAtTime(0.001, t + 0.026);
+      uOsc.connect(uG); uG.connect(ctx.destination);
+      uOsc.start(t); uOsc.stop(t + 0.028);
+    }
+  } catch(e){}
+}
+
 /* ================= 每日固定项 ================= */
 var CORE_DAILY = [
   { id: 'work', title: '工作' },
@@ -2315,11 +2583,138 @@ function setTab(t){
   });
 })();
 
-/* ================= 日视图交互（全清自动触发庆祝） ================= */
+/* ================= 原生级左滑删除引擎（支持触屏 + 电脑拖拽） ================= */
+var _justSwiped = false;
+(function initSwipeDelete(){
+  var activeWrap = null;
+  var activeFg = null;
+  var startX = 0, startY = 0, baseOffset = 0, curX = 0;
+  var maxOpen = 76;
+  var dragging = false, locked = false, isTouch = false;
+
+  function closeAllSwipes(exceptWrap){
+    document.querySelectorAll('.swipe-wrap.swiped').forEach(function(w){
+      if(w === exceptWrap) return;
+      w.classList.remove('swiped');
+      var fg = w.querySelector('.swipe-fg');
+      if(fg) fg.style.transform = 'translateX(0px)';
+    });
+  }
+
+  function onStart(clientX, clientY, target, touchMode){
+    if(target.closest('.swipe-del-btn')) return;
+    var wrap = target.closest('.swipe-wrap');
+    closeAllSwipes(wrap);
+    if(!wrap) return;
+    activeWrap = wrap;
+    activeFg = wrap.querySelector('.swipe-fg');
+    if(!activeFg) { activeWrap = null; return; }
+    maxOpen = wrap.classList.contains('sub-swipe') ? 64 : 76;
+    startX = clientX;
+    startY = clientY;
+    baseOffset = wrap.classList.contains('swiped') ? -maxOpen : 0;
+    curX = baseOffset;
+    dragging = true;
+    locked = false;
+    isTouch = touchMode;
+  }
+
+  function onMove(clientX, clientY, e){
+    if(!dragging || !activeFg) return;
+    var dx = clientX - startX;
+    var dy = clientY - startY;
+    if(!locked){
+      if(Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6){
+        dragging = false;
+        activeWrap = null;
+        activeFg = null;
+        return;
+      }
+      if(Math.abs(dx) > 6){
+        locked = true;
+        activeFg.style.transition = 'none';
+      } else {
+        return;
+      }
+    }
+    if(e && e.cancelable) e.preventDefault();
+    curX = Math.max(-(maxOpen + 14), Math.min(0, baseOffset + dx));
+    activeFg.style.transform = 'translateX(' + curX + 'px)';
+  }
+
+  function onEnd(){
+    if(!dragging || !activeFg || !activeWrap) return;
+    activeFg.style.transition = '';
+    if(locked){
+      _justSwiped = true;
+      setTimeout(function(){ _justSwiped = false; }, 220);
+      if(curX < -(maxOpen * 0.42)){
+        activeFg.style.transform = 'translateX(-' + maxOpen + 'px)';
+        activeWrap.classList.add('swiped');
+      } else {
+        activeFg.style.transform = 'translateX(0px)';
+        activeWrap.classList.remove('swiped');
+      }
+    }
+    dragging = false;
+    locked = false;
+    activeWrap = null;
+    activeFg = null;
+  }
+
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    onStart(e.touches[0].clientX, e.touches[0].clientY, e.target, true);
+  }, { passive: true });
+  document.addEventListener('touchmove', function(e){
+    if(!dragging || !isTouch) return;
+    onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+  }, { passive: false });
+  document.addEventListener('touchend', function(){
+    if(isTouch) onEnd();
+  }, { passive: true });
+  document.addEventListener('touchcancel', function(){
+    if(isTouch) onEnd();
+  }, { passive: true });
+
+  document.addEventListener('mousedown', function(e){
+    if(e.button !== 0) return;
+    onStart(e.clientX, e.clientY, e.target, false);
+  });
+  document.addEventListener('mousemove', function(e){
+    if(!dragging || isTouch) return;
+    onMove(e.clientX, e.clientY, e);
+  });
+  document.addEventListener('mouseup', function(){
+    if(!isTouch) onEnd();
+  });
+
+  /* 若某行处于已左滑展开状态，点击其前景区先收起而不是误勾选 */
+  document.addEventListener('click', function(e){
+    if(_justSwiped){
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var fg = e.target.closest('.swipe-fg');
+    if(fg){
+      var w = fg.closest('.swipe-wrap');
+      if(w && w.classList.contains('swiped')){
+        e.preventDefault();
+        e.stopPropagation();
+        w.classList.remove('swiped');
+        fg.style.transform = 'translateX(0px)';
+      }
+    }
+  }, true);
+})();
+
+/* ================= 日视图交互（含机械音效 + 全清庆祝） ================= */
 function toggleSleep(){
   var wasAllDone = isDayAllDone(S.selDate);
   var d = getDay(S.selDate);
   d.sleep = !d.sleep;
+  playCheckSound(d.sleep);
   persist();
   render();
   checkDayVictory(wasAllDone);
@@ -2328,6 +2723,7 @@ function toggleCore(cid){
   var wasAllDone = isDayAllDone(S.selDate);
   var d = getDay(S.selDate);
   d.core[cid] = !d.core[cid];
+  playCheckSound(d.core[cid]);
   persist();
   render();
   checkDayVictory(wasAllDone);
@@ -2345,6 +2741,7 @@ function addSub(cid){
   if(!inp) return;
   var txt = inp.value.trim();
   if(!txt) return;
+  inp.value = '';
   var d = getDay(S.selDate);
   if(!d.subs[cid]) d.subs[cid] = [];
   d.subs[cid].push({ id: 's' + Date.now(), text: txt, done: false });
@@ -2355,7 +2752,14 @@ function addSub(cid){
 function toggleSub(cid, sid){
   var d = getDay(S.selDate);
   if(!d.subs[cid]) return;
-  d.subs[cid].forEach(function(item){ if(item.id === sid) item.done = !item.done; });
+  var nextVal = false;
+  d.subs[cid].forEach(function(item){
+    if(item.id === sid){
+      item.done = !item.done;
+      nextVal = item.done;
+    }
+  });
+  playCheckSound(nextVal);
   persist();
   render();
 }
@@ -2371,6 +2775,7 @@ function addMisc(){
   if(!inp) return;
   var txt = inp.value.trim();
   if(!txt) return;
+  inp.value = '';
   var d = getDay(S.selDate);
   d.misc.push({ id: 'm' + Date.now(), text: txt, done: false });
   persist();
@@ -2379,7 +2784,14 @@ function addMisc(){
 function toggleMisc(mid){
   var wasAllDone = isDayAllDone(S.selDate);
   var d = getDay(S.selDate);
-  d.misc.forEach(function(item){ if(item.id === mid) item.done = !item.done; });
+  var nextVal = false;
+  d.misc.forEach(function(item){
+    if(item.id === mid){
+      item.done = !item.done;
+      nextVal = item.done;
+    }
+  });
+  playCheckSound(nextVal);
   persist();
   render();
   checkDayVictory(wasAllDone);
@@ -2416,8 +2828,10 @@ function jumpToday(){ selectDate(TODAY_ISO); }
 
 /* ================= 周视图交互 ================= */
 function toggleTask(id){
-  if(S.completed[id]) delete S.completed[id];
-  else S.completed[id] = 1;
+  var isNowDone = !S.completed[id];
+  if(isNowDone) S.completed[id] = 1;
+  else delete S.completed[id];
+  playCheckSound(isNowDone);
   persist();
   render();
 }
@@ -2463,6 +2877,7 @@ function addMonthGoal(){
   if(!inp) return;
   var txt = inp.value.trim();
   if(!txt) return;
+  inp.value = '';
   var mk = monthKey(S.viewY, S.viewM);
   if(!S.monthGoals[mk]) S.monthGoals[mk] = [];
   S.monthGoals[mk].push({ id: 'mg' + Date.now(), text: txt, done: false });
@@ -2472,7 +2887,14 @@ function addMonthGoal(){
 function toggleMonthGoal(gid){
   var mk = monthKey(S.viewY, S.viewM);
   if(!S.monthGoals[mk]) return;
-  S.monthGoals[mk].forEach(function(g){ if(g.id === gid) g.done = !g.done; });
+  var nextVal = false;
+  S.monthGoals[mk].forEach(function(g){
+    if(g.id === gid){
+      g.done = !g.done;
+      nextVal = g.done;
+    }
+  });
+  playCheckSound(nextVal);
   persist();
   render();
 }
@@ -2543,6 +2965,7 @@ function renderDrawer(){
     + '<button class="'+(S.tab==='day'?'on':'')+'" onclick="setTab(\'day\')"><span>日</span><span class="sub-lbl">今日执行</span></button>'
     + '<button class="'+(S.tab==='week'?'on':'')+'" onclick="setTab(\'week\')"><span>周</span><span class="sub-lbl">链上作战</span></button>'
     + '<button class="'+(S.tab==='month'?'on':'')+'" onclick="setTab(\'month\')"><span>月</span><span class="sub-lbl">月度总览</span></button>'
+    + '<button class="'+(S.tab==='mainline'?'on':'')+'" onclick="setTab(\'mainline\')"><span>主线</span><span class="sub-lbl">人生主干</span></button>'
     + '</div>';
   h += '<div class="drawer-foot">'
     + '<button onclick="exportData()">导出数据备份</button>'
@@ -2570,19 +2993,22 @@ function renderCoreItems(list, d){
     if(subs.length > 0){
       h += '<div class="sub-list">';
       subs.forEach(function(sub){
-        h += '<div class="sub-item'+(sub.done?' done':'')+'">'
+        h += '<div class="swipe-wrap sub-swipe">'
+          + '<div class="swipe-bg"><button class="swipe-del-btn" onclick="delSub(\''+item.id+'\',\''+sub.id+'\')">删除</button></div>'
+          + '<div class="swipe-fg sub-item'+(sub.done?' done':'')+'">'
           + '<button class="sub-btn" onclick="toggleSub(\''+item.id+'\',\''+sub.id+'\')">'
           + '<span class="sub-chk">✓</span><span>'+esc(sub.text)+'</span></button>'
-          + '<button class="sub-del" onclick="delSub(\''+item.id+'\',\''+sub.id+'\')">×</button>'
-          + '</div>';
+          + '</div></div>';
       });
       h += '</div>';
     }
 
     if(isAdding){
       h += '<div class="sub-add-box">'
-        + '<input id="sub-inp-'+item.id+'" placeholder="给「'+esc(item.title)+'」添加具体任务…" onkeydown="if(event.key===\'Enter\')addSub(\''+item.id+'\')" />'
-        + '<button onclick="addSub(\''+item.id+'\')">保存</button>'
+        + '<input id="sub-inp-'+item.id+'" enterkeyhint="done" placeholder="给「'+esc(item.title)+'」添加具体任务…" '
+        + 'onkeydown="if(event.key===\'Enter\' && !event.isComposing){event.preventDefault();addSub(\''+item.id+'\');}" '
+        + 'onblur="addSub(\''+item.id+'\')" />'
+        + '<button onmousedown="event.preventDefault()" onclick="addSub(\''+item.id+'\')">保存</button>'
         + '</div>';
     }
     h += '</div>';
@@ -2627,19 +3053,23 @@ function renderDay(){
     h += renderCoreItems(SUNDAY_DAILY, d);
   }
 
+  /* 杂项任务：右侧纯净无 ×，支持左滑删除 */
   d.misc.forEach(function(m){
-    h += '<div class="d-row-wrap'+(m.done?' done':'')+'">'
+    h += '<div class="swipe-wrap">'
+      + '<div class="swipe-bg"><button class="swipe-del-btn" onclick="delMisc(\''+m.id+'\')">删除</button></div>'
+      + '<div class="swipe-fg d-row-wrap'+(m.done?' done':'')+'">'
       + '<div class="d-row">'
       + '<button class="d-main-btn" onclick="toggleMisc(\''+m.id+'\')">'
       + '<span class="d-chk">✓</span><span class="d-txt">'+esc(m.text)+'</span>'
       + '</button>'
-      + '<button class="d-del" onclick="delMisc(\''+m.id+'\')" title="删除">×</button>'
-      + '</div></div>';
+      + '</div></div></div>';
   });
 
   h += '<div class="misc-input-wrap">'
-    + '<input id="misc-inp" placeholder="添加其他杂项任务，点完成或 ✓ 保存..." onkeydown="if(event.key===\'Enter\')addMisc()" />'
-    + '<button class="misc-save-btn" onclick="addMisc()" title="保存">✓</button>'
+    + '<input id="misc-inp" enterkeyhint="done" placeholder="添加其他杂项任务，点完成或 ✓ 保存..." '
+    + 'onkeydown="if(event.key===\'Enter\' && !event.isComposing){event.preventDefault();addMisc();}" '
+    + 'onblur="addMisc()" />'
+    + '<button class="misc-save-btn" onmousedown="event.preventDefault()" onclick="addMisc()" title="保存">✓</button>'
     + '</div>';
   h += '</div>';
 
@@ -2745,7 +3175,6 @@ function renderWeek(cur){
   var h = '';
   var tot = totalWeekStats();
 
-  /* 链上主业总进度卡片 */
   h += '<div class="card card-pad">'
     + '<div class="wk-total-head">'
     + '<span class="wk-total-title">链上主业总进度</span>'
@@ -2819,7 +3248,6 @@ function renderMonth(){
   var goalsDone = goals.filter(function(g){ return g.done; }).length;
   var h = '';
 
-  /* 顶部月份切换 */
   h += '<div class="m-head-bar">'
     + '<div class="m-head-title num">'+y+'年 '+(m+1)+'月</div>'
     + '<div class="cal-nav">'
@@ -2827,24 +3255,27 @@ function renderMonth(){
     + '<button onclick="shiftMonth(1)">下月 ›</button>'
     + '</div></div>';
 
-  /* 模块 1：本月核心目标 */
+  /* 模块 1：本月核心目标（支持左滑删除，无 × 误触） */
   h += '<div class="card card-pad">';
   h += '<div class="sec-head"><div class="sec-title">本月核心目标</div>'
     + '<span class="count-pill num'+(goals.length>0 && goalsDone===goals.length?' all':'')+'">'+goalsDone+' / '+goals.length+'</span></div>';
 
   goals.forEach(function(g){
-    h += '<div class="d-row-wrap'+(g.done?' done':'')+'">'
+    h += '<div class="swipe-wrap">'
+      + '<div class="swipe-bg"><button class="swipe-del-btn" onclick="delMonthGoal(\''+g.id+'\')">删除</button></div>'
+      + '<div class="swipe-fg d-row-wrap'+(g.done?' done':'')+'">'
       + '<div class="d-row">'
       + '<button class="d-main-btn" onclick="toggleMonthGoal(\''+g.id+'\')">'
       + '<span class="d-chk">✓</span><span class="d-txt">'+esc(g.text)+'</span>'
       + '</button>'
-      + '<button class="d-del" onclick="delMonthGoal(\''+g.id+'\')" title="删除">×</button>'
-      + '</div></div>';
+      + '</div></div></div>';
   });
 
   h += '<div class="misc-input-wrap">'
-    + '<input id="m-goal-inp" placeholder="添加本月关键交付（如：发布看板 #1、完成3篇研究）..." onkeydown="if(event.key===\'Enter\')addMonthGoal()" />'
-    + '<button class="misc-save-btn" onclick="addMonthGoal()" title="添加">✓</button>'
+    + '<input id="m-goal-inp" enterkeyhint="done" placeholder="添加本月关键交付（如：发布看板 #1）..." '
+    + 'onkeydown="if(event.key===\'Enter\' && !event.isComposing){event.preventDefault();addMonthGoal();}" '
+    + 'onblur="addMonthGoal()" />'
+    + '<button class="misc-save-btn" onmousedown="event.preventDefault()" onclick="addMonthGoal()" title="添加">✓</button>'
     + '</div>';
   h += '</div>';
 
@@ -2888,6 +3319,123 @@ function renderMonth(){
   h += '<textarea id="month-note-ta" class="note-area" placeholder="1. 本月真正交付了什么？\n2. 最大的卡点或拖延在哪？\n3. 下个月唯一主攻方向是什么？">'+esc(mNote)+'</textarea>';
   h += '<div class="note-btns"><button class="btn-dark" onclick="saveMonthNote()">保存复盘</button></div>';
   h += '</div>';
+
+  return h;
+}
+
+/* ================= 渲染：4. 主线视图（人生主干线） ================= */
+function renderMainline(){
+  var h = '';
+
+  /* 顶部总纲 Hero 卡 */
+  h += '<div class="ml-hero">'
+    + '<div class="ml-hero-top">'
+    + '<div><h1>主干线</h1><div class="ml-hero-sub">以链上研究为核 · 让一切能力各归其位</div></div>'
+    + '<span class="ml-hero-badge">进入更大的世界</span>'
+    + '</div>'
+    + '<div class="ml-hero-desc">以链上研究为专业主轴，以英语为放大器，以锻炼为底盘，以输出为证明，以出国和自然为恢复系统 —— 长期是为了进入更大的世界。</div>'
+    + '<div class="ml-hero-tags">'
+    + '<span class="lbl">奖励</span>'
+    + '<span class="ml-reward-pill">和自然亲近</span>'
+    + '<span class="ml-reward-pill">Go abroad</span>'
+    + '</div></div>';
+
+  /* 卡片 1：链上 · 主轴 */
+  h += '<div class="card card-pad">'
+    + '<div class="ml-card-head">'
+    + '<div><div class="ml-card-title">链上</div><div class="ml-card-sub">保持输出</div></div>'
+    + '<span class="ml-role-pill blue">主轴</span>'
+    + '</div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">最小链路打通</div>'
+    + '<div class="ml-flow-box">问题 → 找数据 → 写基础查询 → 完成一个简单指标 → 核查口径 → 用人话解释结果</div>'
+    + '</div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">方向一 <span>课程</span></div>'
+    + '<div class="ml-items">'
+    + '<div class="ml-item">懂概念</div>'
+    + '<div class="ml-item">最小分析闭环（能查一个问题）</div>'
+    + '<div class="ml-item">复刻 + 拆解（别人 query）</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">方向二 <span>巨人肩膀</span></div>'
+    + '<div class="ml-items">'
+    + '<div class="ml-item">大量利用优秀 Dune dashboard</div>'
+    + '<div class="ml-item">优秀 query</div>'
+    + '<div class="ml-item">优秀研究文章</div>'
+    + '<div class="ml-item">优秀官方文档</div>'
+    + '<div class="ml-item">优秀分析师的公开教学</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">找大神教 <span>为了</span></div>'
+    + '<div class="ml-items grid-2">'
+    + '<div class="ml-item">口径纠正</div>'
+    + '<div class="ml-item">方法纠正</div>'
+    + '<div class="ml-item">研究问题纠正</div>'
+    + '<div class="ml-item">资源指路</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">习惯</div>'
+    + '<div class="ml-items">'
+    + '<div class="ml-item">每学一块，必须产出（不许纯输入）</div>'
+    + '<div class="ml-item">每次查询，都问口径</div>'
+    + '<div class="ml-item">每周至少拆一个优秀作品</div>'
+    + '<div class="ml-item">把外部反馈写下来</div>'
+    + '</div></div>'
+    + '<div class="ml-final-box">'
+    + '<div class="k">FINAL</div>'
+    + '<div class="v">成为某个方向里，别人绕不过去的人。</div>'
+    + '</div></div>';
+
+  /* 卡片 2：英语 · 放大器 */
+  h += '<div class="card card-pad">'
+    + '<div class="ml-card-head">'
+    + '<div><div class="ml-card-title">英语</div><div class="ml-card-sub">保持输出</div></div>'
+    + '<span class="ml-role-pill amber">放大器</span>'
+    + '</div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">① 输入</div>'
+    + '<div class="ml-items grid-2">'
+    + '<div class="ml-item">赖世雄</div>'
+    + '<div class="ml-item">easy English</div>'
+    + '<div class="ml-item" style="grid-column:1 / -1">onchain 架构</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">② 输出 <span>每日</span></div>'
+    + '<div class="ml-items grid-2">'
+    + '<div class="ml-item" style="grid-column:1 / -1">口头输出（AI 防纠错）</div>'
+    + '<div class="ml-item">文字输出</div>'
+    + '<div class="ml-item">复述输出</div>'
+    + '<div class="ml-item" style="grid-column:1 / -1">跟读</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">③ 纠错</div>'
+    + '<div class="ml-items grid-2">'
+    + '<div class="ml-item">AI 改写</div>'
+    + '<div class="ml-item">录音回听</div>'
+    + '<div class="ml-item" style="grid-column:1 / -1">错误归档</div>'
+    + '</div></div>'
+    + '<div class="ml-sec">'
+    + '<div class="ml-sec-title">④ 验收</div>'
+    + '<div class="ml-items">'
+    + '<div class="ml-item">每日至少 90 分钟</div>'
+    + '<div class="ml-item">产出可回听、可核对</div>'
+    + '</div></div></div>';
+
+  /* 卡片 3：锻炼 · 底盘 */
+  h += '<div class="card card-pad">'
+    + '<div class="ml-card-head">'
+    + '<div><div class="ml-card-title">锻炼</div><div class="ml-card-sub">保持输出</div></div>'
+    + '<span class="ml-role-pill green">底盘</span>'
+    + '</div>'
+    + '<div class="ml-green-box">通过<b>力量训练、活动量管理、恢复和饮食稳定</b>，让身体成为高强度认知工作的支撑系统，体脂率维持在 <b>20% 左右</b>。</div>'
+    + '</div>';
+
+  /* 底部信念金句 */
+  h += '<div class="ml-quote">'
+    + '<div class="qm">“</div>'
+    + '<p>我不需要复制别人的忙碌，我只需要对自己的<b>进展</b>忠诚。</p>'
+    + '</div>';
 
   return h;
 }
@@ -3009,7 +3557,6 @@ function stopCelebration() {
   }
 }
 
-// 132 BPM 欢快跳跃派对电音（四拍底鼓 + 军鼓 + 踩镲 + 弹跳贝斯 + 明亮胜利旋律）
 function startUpbeatPartyMusic() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -3151,7 +3698,7 @@ function startUpbeatPartyMusic() {
 
     const bassSeq = [
       N.C3, N.C2, N.C3, N.G2, N.C3, N.C2, N.E3, N.G2,
-      N.G2, N.G3, N.G2, N.D3, N.G2, N.G3, N.B2 || N.B3/2, N.D3,
+      N.G2, N.G3, N.G2, N.D3, N.G2, N.G3, N.B3/2, N.D3,
       N.A2, N.A3, N.A2, N.E3, N.A2, N.A3, N.G2, N.E3,
       N.F2, N.F3, N.F2, N.C3, N.G2, N.G3, N.B3/2, N.G2
     ];
@@ -3248,7 +3795,6 @@ function playFireworkPop() {
   } catch (e) {}
 }
 
-// 轮播多语言鼓励卡片
 function startCheerRotation() {
   const stage = document.getElementById('cheerStage');
   const card = document.getElementById('cheerCard');
@@ -3285,7 +3831,6 @@ function startOneMinuteVictory() {
   celebrationState.active = true;
   celebrationState.endAt = Date.now() + CELEBRATION_MS;
 
-  // 拉起夜空幕布 + 卡片脉冲 + 全屏冲击波
   document.getElementById('victoryBackdrop').classList.add('active');
 
   const panel = document.getElementById('missionPanel');
@@ -3300,10 +3845,8 @@ function startOneMinuteVictory() {
   void wave.offsetWidth;
   wave.classList.add('active');
 
-  // 启动多国语言鼓励轮播
   startCheerRotation();
 
-  // 启动倒计时胶囊
   const pill = document.getElementById('victoryPill');
   const timerEl = document.getElementById('victoryTimer');
   pill.classList.add('active');
@@ -3318,10 +3861,8 @@ function startOneMinuteVictory() {
   updateTimer();
   celebrationState.countdownInterval = setInterval(updateTimer, 250);
 
-  // 启动 132 BPM 欢快音乐
   startUpbeatPartyMusic();
 
-  // 启动高密度漫天烟花 + 礼花炮引擎
   const canvas = document.getElementById('confettiCanvas');
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
@@ -3460,7 +4001,6 @@ function startOneMinuteVictory() {
     }
   }
 
-  // 开场满屏齐射
   spawnCannon(0, canvas.height * 0.92, -Math.PI / 3.3, 0.85, 110, 14, 25);
   spawnCannon(canvas.width, canvas.height * 0.92, -Math.PI + Math.PI / 3.3, 0.85, 110, 14, 25);
   for (let i = 0; i < 5; i++) {
@@ -3471,7 +4011,6 @@ function startOneMinuteVictory() {
     }, i * 160);
   }
 
-  // 高密度持续升空
   celebrationState.fireworkInterval = setInterval(() => {
     if (!celebrationState.active) return;
     const volley = Math.random() > 0.35 ? 2 : 3;
@@ -3482,14 +4021,12 @@ function startOneMinuteVictory() {
     }
   }, 580);
 
-  // 每 3.5 秒补发一次双侧彩带礼炮
   celebrationState.cannonInterval = setInterval(() => {
     if (!celebrationState.active) return;
     spawnCannon(0, canvas.height * 0.92, -Math.PI / 3.3, 0.8, 45, 13, 22);
     spawnCannon(canvas.width, canvas.height * 0.92, -Math.PI + Math.PI / 3.3, 0.8, 45, 13, 22);
   }, 3500);
 
-  // 最后 6 秒超级收官大齐射
   celebrationState.finaleTimeout = setTimeout(() => {
     if (!celebrationState.active) return;
     for (let i = 0; i < 10; i++) {
@@ -3601,7 +4138,6 @@ function startOneMinuteVictory() {
   celebrationState.animId = requestAnimationFrame(animate);
 }
 
-// 空格键立刻结束庆祝
 window.addEventListener('keydown', (e) => {
   if (!celebrationState.active) return;
   if (e.code === 'Space' || e.key === ' ') {
@@ -3613,12 +4149,10 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// 结束按钮绑定
 document.getElementById('victoryStopBtn').addEventListener('click', () => {
   stopCelebration();
 });
 
-// 画布跟随窗口缩放
 window.addEventListener('resize', () => {
   const canvas = document.getElementById('confettiCanvas');
   canvas.width = window.innerWidth;
@@ -3632,7 +4166,8 @@ function render(){
   var h = '';
   if(S.tab === 'day') h = renderDay();
   else if(S.tab === 'week') h = renderWeek(cur);
-  else h = renderMonth();
+  else if(S.tab === 'month') h = renderMonth();
+  else h = renderMainline();
   document.getElementById('app').innerHTML = h;
 }
 
